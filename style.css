@@ -1090,3 +1090,27 @@ li.alerte-ligne { padding: 8px 10px; border-radius: 10px; background: color-mix(
 details.repli ul { list-style: disc; padding-left: 20px; }
 details.repli li { list-style: disc; border: 0; border-left: 0; background: transparent; box-shadow: none; padding: 0; border-radius: 0; margin: 8px 0; }
 li.alerte-ligne { list-style: none; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--orange) 16%, transparent); margin-left: -20px; }
+
+/* ===== Accueil épuré : 4 grandes catégories ===== */
+body.accueil .tuiles { --cols: 2; gap: 36px 16px; padding: 18px 8px 8px; }
+@media (min-width: 560px) { body.accueil .tuiles { --cols: 2; max-width: 520px; margin: 0 auto; } }
+body.accueil .tuile .icone { width: min(100%, 132px); }
+body.accueil .tuile .icone svg { width: 58px; height: 58px; }
+body.accueil .tuile .libelle { font-size: 19px; font-weight: 800; }
+body.accueil .tuile .detail { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; opacity: 0.92; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); }
+
+/* ===== Pages d'entrée (Infos pratiques, Passage de grade) ===== */
+.titre-groupe { margin: 22px 0 8px; font-size: 18px; }
+.menu-liens { display: grid; gap: 10px; }
+.lien-carte { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--trait); border-left: 6px solid var(--c, var(--accent)); color: var(--texte); text-decoration: none; }
+.lien-carte:active { transform: scale(0.98); }
+.lien-carte .ico { font-size: 28px; line-height: 1; flex: none; }
+.lien-carte strong { display: block; font-size: 17px; }
+.lien-carte small { display: block; color: var(--muet); font-size: 13px; margin-top: 2px; }
+
+/* Katame-no-kata */
+.accordeon h3 { margin: 16px 0 4px; font-size: 16px; }
+.accordeon ul.preambule { font-size: 14px; color: var(--muet); margin: 2px 0 8px; }
+.accordeon ol.liste-kata { padding-left: 22px; margin: 6px 0 10px; }
+.accordeon ol.liste-kata li { margin: 5px 0; }
+body.accueil .tuile { flex: 0 0 calc((100% - 16px) / 2); }

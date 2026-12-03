@@ -128,6 +128,9 @@ if (fiches.length > 0) {
   menu.addEventListener("change", function () { localStorage.setItem("judokaChoisi", fiches[Number(menu.value)].id); choisirJudoka(); afficher(); });
   choisirJudoka();
 }
+// ?n=orange (depuis la page Passage de grade) : ouvre directement la fiche de cette ceinture
+const demande = new URLSearchParams(location.search).get("n");
+if (demande && ORDRE.indexOf(demande) >= 0) { niveau = demande; }
 selFamille.addEventListener("change", afficher);
 document.getElementById("cumul").addEventListener("change", afficher);
 afficher();

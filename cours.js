@@ -3,7 +3,7 @@
 //  Information ouverte à tous : elle ne dépend d'aucune fiche judoka.
 // =====================================================================
 const zone = document.getElementById("tableau");
-let onglet = "planning";
+let onglet = ["planning", "tarifs", "documents"].includes(new URLSearchParams(location.search).get("v")) ? new URLSearchParams(location.search).get("v") : "planning";
 
 function anneesDe(nom) {
   if (nom === "Vétéran") { return "30 ans et plus"; }

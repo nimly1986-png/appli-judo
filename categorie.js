@@ -57,6 +57,11 @@
   "svg": "<path d=\"M17 6l7 6 7-6 11 9-5 7-5-3v24H16V19l-5 3-5-7z\"/><path d=\"M18 30h12\"/>",
   "or": false
  },
+ "infos-pratiques": {
+  "c": "var(--jaune)",
+  "svg": "<rect x=\"8\" y=\"10\" width=\"32\" height=\"30\" rx=\"4\"/><path d=\"M8 19h32M16 6v8M32 6v8M16 27h2M24 27h2M32 27h2M16 34h2M24 34h2\"/>",
+  "or": false
+ },
  "admin-fiches": {
   "c": "var(--violet)",
   "svg": "<circle cx=\"24\" cy=\"14\" r=\"7\"/><path d=\"M10 42c0-9 6-15 14-15s14 6 14 15\"/>",
@@ -78,7 +83,7 @@
   "or": false
  }
 };
-  var ALIAS = {"quiz": "techniques", "technique": "techniques", "participations": "evenements", "photos": "evenements", "resultats": "evenements", "vente-calendriers": "evenements", "vente-chocolats": "evenements", "bons-points": "code-moral", "agenda": "competitions", "reglements": "competitions", "admin-synthese": "admin-financier", "admin-resultats": "admin-sportif"};
+  var ALIAS = {"quiz": "techniques", "technique": "techniques", "participations": "evenements", "photos": "evenements", "resultats": "evenements", "vente-calendriers": "evenements", "vente-chocolats": "evenements", "formation": "infos-pratiques", "infos": "infos-pratiques", "grades": "passage-grade", "bons-points": "code-moral", "agenda": "competitions", "reglements": "competitions", "admin-synthese": "admin-financier", "admin-resultats": "admin-sportif"};
   var page = (location.pathname.split("/").pop() || "").replace(".html", "");
   var cle = ALIAS[page] || page;
   var cat = CATEGORIES[cle];
