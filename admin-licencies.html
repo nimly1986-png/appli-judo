@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Licenciés</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="admin-garde.js"></script>
+  <script src="categorie.js"></script>
+</head>
+<body style="--accent: var(--rouge)">
+  <nav class="barre"><div class="barre-contenu"><a class="barre-accueil" href="admin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Espace admin</a></div></nav>
+  <h1>Licenciés</h1>
+  <p class="avertissement">Réservé au club. La liste vient des fiches enregistrées sur cet appareil : rien n'est publié en ligne.</p>
+  <div class="formulaire">
+    <input id="rech" type="search" placeholder="Rechercher un nom ou un prénom" autocomplete="off">
+    <label>Catégorie d'âge <select id="f-cat"></select></label>
+    <label>Cours <select id="f-cours"></select></label>
+    <label>Ceinture <select id="f-ceinture"></select></label>
+  </div>
+  <p id="compte" class="resume"></p>
+  <div class="tableau-conteneur"><table id="tab"></table></div>
+  <button id="csv" type="button" class="bouton">⬇ Exporter la liste (CSV)</button>
+  <a class="bouton secondaire" href="admin-fiches.html">👤 Créer ou modifier une fiche</a>
+  <a class="bouton secondaire" href="admin.html">⬅ Espace administrateur</a>
+  <script src="judo-commun.js"></script>
+  <script src="competitions-data.js"></script>
+  <script src="competitions-commun.js"></script>
+  <script src="admin-licencies.js"></script>
+</body>
+</html>

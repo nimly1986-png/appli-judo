@@ -78,14 +78,14 @@ function dessinerMenus(mes) {
   if (connecte) {                                   // un seul menu : les judokas de la famille
     document.getElementById("series").innerHTML = "";
     document.getElementById("niveaux").innerHTML = "";
-    const quisF = fiches.map(function (f) { return { cle: "f" + f.id, texte: "🥋 " + f.prenom + " · " + categoriesDuJudoka(f).join(" + ") }; });
+    const quisF = fiches.map(function (f) { return { cle: "f" + f.id, texte: "🥋 " + f.prenom }; });
     if (quisF.length === 0) { document.getElementById("qui").innerHTML = ""; return; }
     creerMenu(document.getElementById("qui"), "Pour qui ?", quisF, qui, function (v) { qui = v; ecrireMemo("quiCompetitions", v); jourChoisi = null; afficher(); });
     return;
   }
   // 1) Pour qui ?  (un seul menu, rangé par groupes)
   const quis = [{ cle: "tous", texte: "👥 Tout le monde" }];
-  fiches.forEach(function (f) { quis.push({ cle: "f" + f.id, texte: "🥋 " + f.prenom + " · " + categoriesDuJudoka(f).join(" + "), groupe: "Mes judokas" }); });
+  fiches.forEach(function (f) { quis.push({ cle: "f" + f.id, texte: "🥋 " + f.prenom, groupe: "Mes judokas" }); });
   TOUTES_CATEGORIES.forEach(function (n) { quis.push({ cle: "c" + n, texte: libelleCategorie(n), groupe: "Par catégorie d'âge" }); });
   creerMenu(document.getElementById("qui"), "Pour qui ?", quis, qui, function (v) { qui = v; ecrireMemo("quiCompetitions", v); jourChoisi = null; afficher(); });
   return;

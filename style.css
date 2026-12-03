@@ -1277,3 +1277,109 @@ body.page-competitions .resume { color: var(--muet); font-size: 14px; margin: 6p
 :root[data-theme="dark"] body.accueil .entete-accueil h1::after { display: none; }
 :root[data-theme="dark"] body.accueil .entete-accueil img { filter: drop-shadow(0 0 14px rgba(255, 60, 80, .7)); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ----- Logo du club en fond d'écran (plus présent) ----- */
+:root { --filigrane: 0.16; }
+:root[data-theme="dark"] { --filigrane: 0.22; }
+body:not(.accueil)::before { width: min(125vw, 720px); top: 50%; }
+
+/* ----- Garde de l'espace administrateur ----- */
+.garde-admin { max-width: 380px; margin: 40px auto 0; text-align: center; }
+.garde-admin img { width: 150px; height: 150px; object-fit: contain; filter: drop-shadow(0 0 22px rgba(214, 58, 63, .55)); }
+.garde-admin input { width: 100%; padding: 13px 14px; font-size: 18px; text-align: center; margin: 8px 0; }
+.garde-msg { color: var(--rouge); min-height: 1.4em; margin: 0; font-weight: 600; }
+
+/* =====================================================================
+   STYLE « PLANSAMU » (décembre 2026) : ciel étoilé, grandes cartes dégradées à coins ronds,
+   médaillon du logo au centre de l'accueil, pastilles, verre dépoli, guirlande de Noël.
+   Dernier bloc : il l'emporte sur les précédents.
+   ===================================================================== */
+#ciel { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
+:root[data-theme="dark"] {
+  --fond: #02030a; --fond-2: #070a18; --surface: #0b1022; --surface-2: #121830;
+  --trait: rgba(255, 255, 255, 0.12); --muet: #8f99bd; --neon: #6ea8ff;
+  --halo-1: rgba(60, 90, 255, 0.10); --halo-2: rgba(150, 70, 255, 0.08); --filigrane: 0.10;
+}
+:root[data-theme="dark"] html, :root[data-theme="dark"] { background: #02030a; }
+:root[data-theme="dark"] body:not(.accueil) { background-image: none; }
+:root[data-theme="dark"] body:not(.accueil)::before { filter: none; }
+:root[data-theme="dark"] h1 { background: none; -webkit-text-fill-color: #fff; color: #fff; font-weight: 800; letter-spacing: 0; }
+:root[data-theme="dark"] h1::after { background: var(--accent); box-shadow: none; width: 46px; }
+:root[data-theme="dark"] .titre-groupe { color: var(--muet); letter-spacing: 0.16em; }
+
+/* cartes et boutons : verre sombre, coins très ronds */
+:root[data-theme="dark"] .lien-carte, :root[data-theme="dark"] li, :root[data-theme="dark"] .carte-technique,
+:root[data-theme="dark"] details.accordeon, :root[data-theme="dark"] .programme details, :root[data-theme="dark"] .formulaire {
+  background: rgba(255, 255, 255, 0.045); border: 1px solid var(--trait); border-radius: 20px; backdrop-filter: blur(14px);
+  box-shadow: none;
+}
+:root[data-theme="dark"] .lien-carte { border-left: 1px solid var(--trait); position: relative; overflow: hidden; }
+:root[data-theme="dark"] .lien-carte::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--c, var(--accent)); }
+:root[data-theme="dark"] .lien-carte:hover, :root[data-theme="dark"] .lien-carte:active { box-shadow: 0 0 0 1px color-mix(in srgb, var(--c, var(--accent)) 70%, transparent); }
+:root[data-theme="dark"] .bouton, :root[data-theme="dark"] button.bouton {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 80%, #1a2cff), color-mix(in srgb, var(--accent) 55%, #7a2cff));
+  border: 0; border-radius: 16px; box-shadow: none; font-weight: 700;
+}
+:root[data-theme="dark"] .bouton.secondaire { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--trait); }
+:root[data-theme="dark"] .chip, :root[data-theme="dark"] .puce-filtre { border-radius: 999px; background: rgba(255, 255, 255, 0.06); }
+:root[data-theme="dark"] .barre { background: rgba(2, 3, 10, 0.6); border-bottom: 0; }
+:root[data-theme="dark"] .barre a { border-radius: 999px; }
+
+/* ---------- Accueil : quatre grandes cartes + médaillon central ---------- */
+body.accueil::before { background: #000 !important; }
+body.accueil::after { background: none !important; }
+body.accueil .entete-accueil img { display: none; }
+body.accueil .entete-accueil h1 { font-size: 38px; font-weight: 300; letter-spacing: 0; text-shadow: none; }
+body.accueil .entete-accueil h1 strong { font-weight: 800; }
+body.accueil .entete-accueil { margin-bottom: 4px; }
+
+body.accueil .tuiles { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 0 6px; }
+body.accueil .tuiles .tuile {
+  flex: none; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start;
+  align-items: flex-start; text-align: left; min-height: 215px; padding: 22px 18px; border-radius: 30px; gap: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 14px 30px rgba(0, 0, 0, .45);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--g1) 78%, #000), color-mix(in srgb, var(--g2) 70%, #000));
+  transition: transform .12s;
+}
+body.accueil .tuiles .tuile:nth-child(1) { --g1: #c7790c; --g2: #5a2a05; }
+body.accueil .tuiles .tuile:nth-child(2) { --g1: #7a45e6; --g2: #2c1766; align-items: flex-end; text-align: right; }
+body.accueil .tuiles .tuile:nth-child(3) { --g1: #2a62e8; --g2: #0e2466; justify-content: flex-end; }
+body.accueil .tuiles .tuile:nth-child(4) { --g1: #1f9a68; --g2: #07372a; justify-content: flex-end; align-items: flex-end; text-align: right; }
+body.accueil .tuile:active { transform: scale(0.97); }
+body.accueil .tuile .icone {
+  position: absolute; width: 130px; height: 130px; border-radius: 0; background: none !important; box-shadow: none !important;
+  right: -14px; bottom: -14px; margin: 0; display: block;
+}
+body.accueil .tuile .icone::before { display: none; }
+body.accueil .tuile .icone svg { width: 100%; height: 100%; stroke: rgba(255, 255, 255, 0.16); stroke-width: 1.6; }
+body.accueil .tuiles .tuile:nth-child(odd) .icone { left: auto; right: -14px; }
+body.accueil .tuiles .tuile:nth-child(even) .icone { right: auto; left: -14px; }
+body.accueil .tuiles .tuile:nth-child(-n+2) .icone { top: auto; bottom: -14px; }
+body.accueil .tuile .libelle { position: relative; align-items: inherit; font-size: 25px; font-weight: 800; line-height: 1.05; color: #fff; text-shadow: none; }
+body.accueil .tuile .detail { font-size: 14px; font-weight: 500; opacity: .85; margin-top: 6px; text-shadow: none; }
+body.accueil .tuile.tuile-grade { border: 1px solid rgba(255, 255, 255, 0.16); }
+body.accueil .tuile.tuile-grade .libelle { color: #fff; }
+body.accueil .tuiles > .medaillon {
+  position: absolute; left: 50%; top: 50%; width: 118px; height: 118px; transform: translate(-50%, -50%); border-radius: 50%;
+  background: #000; padding: 6px; z-index: 2; box-shadow: 0 0 0 5px #000, 0 10px 30px rgba(0, 0, 0, .6);
+}
+body.accueil .tuiles > .medaillon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#4d9bff, #a78bfa, #ff5fd0, #ffd23f, #34e08f, #4d9bff); }
+body.accueil .tuiles > .medaillon img { position: absolute; inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); border-radius: 50%; background: #05070f; object-fit: contain; padding: 2px; }
+body.accueil .reseau { background: rgba(255, 255, 255, 0.07); }
+
+/* guirlande de Noël */
+.guirlande { position: absolute; top: 0; left: 0; right: 0; height: 56px; display: flex; justify-content: space-around; pointer-events: none; z-index: 3; }
+.guirlande::before { content: ""; position: absolute; left: -5%; right: -5%; top: 4px; height: 26px; border-top: 2px solid #1e2330; border-radius: 50%; }
+.guirlande i { width: 9px; height: 15px; margin-top: 14px; border-radius: 50% 50% 55% 55%; background: var(--k); box-shadow: 0 0 14px 3px var(--k); animation: lueur 2.4s ease-in-out infinite; }
+.guirlande i:nth-child(even) { margin-top: 22px; }
+@keyframes lueur { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .guirlande i { animation: none; } }
+:root:not([data-theme="dark"]) .guirlande { display: none; }
+body.accueil { padding-top: calc(60px + env(safe-area-inset-top)); }
+body.accueil .tuiles .tuile, :root[data-theme="dark"] body.accueil .tuiles .tuile.tuile-grade {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--g1) 78%, #000), color-mix(in srgb, var(--g2) 70%, #000)) !important;
+}
+.guirlande { overflow: hidden; }
+html, body { overflow-x: hidden; }
+body.accueil .btn-fond { display: none; }
+body.accueil { padding-top: calc(28px + env(safe-area-inset-top)); } .guirlande { display: none; }
