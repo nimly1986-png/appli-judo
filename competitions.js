@@ -27,7 +27,9 @@ let qui = lireMemo("quiCompetitions", "tous");          // "tous", "f<id d'une f
 if (qui.charAt(0) === "f" && !fiches.some(function (f) { return "f" + f.id === qui; })) { qui = "tous"; }
 if (qui.charAt(0) === "c" && !TOUTES_CATEGORIES.includes(qui.slice(1))) { qui = "tous"; }
 if (connecte) { serie = "tous"; niveau = "tous"; if (qui.charAt(0) !== "f" && fiches.length) { qui = "f" + fiches[0].id; } }
-let vue = lireMemo("vueCompetitions", "prochaines"), nbVisibles = 10;
+// Version allégée : une seule liste « à venir », filtrée par « Pour qui ? » (plus de puces, de niveau ni de calendrier mensuel)
+serie = "tous"; niveau = "tous";
+let vue = "prochaines", nbVisibles = 6;
 let moisAffiche = aujourdhuiISO().slice(0, 7), jourChoisi = null;
 
 function ficheChoisie() { return qui.charAt(0) === "f" ? fiches.find(function (f) { return "f" + f.id === qui; }) || null : null; }
@@ -86,6 +88,7 @@ function dessinerMenus(mes) {
   fiches.forEach(function (f) { quis.push({ cle: "f" + f.id, texte: "🥋 " + f.prenom + " · " + categoriesDuJudoka(f).join(" + "), groupe: "Mes judokas" }); });
   TOUTES_CATEGORIES.forEach(function (n) { quis.push({ cle: "c" + n, texte: libelleCategorie(n), groupe: "Par catégorie d'âge" }); });
   creerMenu(document.getElementById("qui"), "Pour qui ?", quis, qui, function (v) { qui = v; ecrireMemo("quiCompetitions", v); jourChoisi = null; afficher(); });
+  return;
   // 2) Type de compétition en puces colorées
   const zoneT = document.getElementById("series");
   zoneT.innerHTML = "";
@@ -174,8 +177,8 @@ function dessinerProchaines(liste, fiche, avecAgenda) {
   });
   zone.appendChild(ul);
   if (aVenir.length > nbVisibles) {
-    const b = creer("button", "bouton secondaire", "Voir 10 de plus (" + (aVenir.length - nbVisibles) + " restantes)");
-    b.type = "button"; b.addEventListener("click", function () { nbVisibles += 10; afficher(); });
+    const b = creer("button", "bouton secondaire", "Voir plus (" + (aVenir.length - nbVisibles) + " restantes)");
+    b.type = "button"; b.addEventListener("click", function () { nbVisibles += 6; afficher(); });
     zone.appendChild(b);
   }
 }
@@ -196,14 +199,12 @@ function afficher() {
   const info = SERIES.find(function (s) { return s.cle === serie; });
   const zoneNote = document.getElementById("note-serie");
   zoneNote.innerHTML = "";
-  if (info && info.note && !connecte) { zoneNote.appendChild(creer("p", "avertissement", info.note)); }
   if (connecte && !fiche) { resume.textContent = "Famille " + session.famille + " : aucune fiche judoka enregistrée. Créez-la depuis « Inscription »."; liste.hidden = true; document.getElementById("mois").innerHTML = ""; return; }
   resume.textContent = fiche ? fiche.prenom + " · " + mes.map(function (n) { return libelleCategorie(n, false); }).join(" + ") + " · saison " + SAISON
     : mes.length ? libelleCategorie(mes[0]) + " · saison " + SAISON : "Toutes catégories · saison " + SAISON;
   const concernees = toutesLesCompetitions().filter(function (c) { return visible(c, mes); })
     .sort(function (a, b) { return a.debut < b.debut ? -1 : a.debut > b.debut ? 1 : 0; });
   liste.hidden = true;
-  dessinerVue();
   if (vue === "calendrier") { dessinerMois(concernees, fiche, mes.length > 0); }
   else { dessinerProchaines(concernees, fiche, mes.length > 0); }
 }

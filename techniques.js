@@ -47,6 +47,22 @@ function dessinerFicheFFJudo() {
     z.appendChild(a);
   });
 }
+// Planches illustrées de la FFJudo (images dans img/planches/)
+const PLANCHES = { jaune: "Blanche → Jaune", orange: "Jaune → Orange", verte: "Orange → Verte", marron: "Bleue → Marron", dan1: "Marron → Noire : nage-waza du 1er dan" };
+function dessinerPlanche() {
+  const z = document.getElementById("planche");
+  z.innerHTML = "";
+  const titre = PLANCHES[niveau];
+  if (!titre) { return; }
+  const src = "img/planches/" + (niveau === "dan1" ? "dan1-nage" : niveau) + ".jpg";
+  const d = document.createElement("details");
+  d.className = "accordeon"; d.open = true;
+  const sm = document.createElement("summary"); sm.textContent = "🖼️ Planche FFJudo : " + titre; d.appendChild(sm);
+  const a = document.createElement("a"); a.className = "planche"; a.href = src; a.target = "_blank"; a.rel = "noopener";
+  const im = document.createElement("img"); im.src = src; im.alt = "Planche FFJudo " + titre; a.appendChild(im);
+  const sp = document.createElement("span"); sp.textContent = "Toucher pour agrandir"; a.appendChild(sp);
+  d.appendChild(a); z.appendChild(d);
+}
 function dessinerProgramme() {
   const z = document.getElementById("programme");
   z.innerHTML = "";
@@ -84,6 +100,7 @@ function dessinerNiveaux() {
 function afficher() {
   dessinerNiveaux();
   dessinerFicheFFJudo();
+  dessinerPlanche();
   dessinerProgramme();
   const cumul = document.getElementById("cumul").checked;
   const fam = selFamille.value;

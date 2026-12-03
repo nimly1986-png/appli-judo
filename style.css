@@ -1114,3 +1114,166 @@ body.accueil .tuile .detail { display: block; margin-top: 3px; font-size: 12.5px
 .accordeon ol.liste-kata { padding-left: 22px; margin: 6px 0 10px; }
 .accordeon ol.liste-kata li { margin: 5px 0; }
 body.accueil .tuile { flex: 0 0 calc((100% - 16px) / 2); }
+
+/* =====================================================================
+   VERSION « ADULTE » (décembre 2026) : boutons sobres et plats, cartes fines,
+   logo du club en filigrane sur toutes les pages (hors accueil, qui a son fond de dojo).
+   Ce bloc est le DERNIER du fichier : il l'emporte sur les styles « ludiques » plus haut.
+   ===================================================================== */
+:root { --rayon: 12px; --filigrane: 0.07; }
+:root[data-theme="dark"] { --filigrane: 0.10; }
+
+body:not(.accueil)::before {
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
+  left: 50%; top: 52%; width: min(92vw, 560px); aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: url("logo-club.png") center / contain no-repeat;
+  opacity: var(--filigrane);
+}
+@media print { body::before { display: none !important; } }
+
+/* titres : sobres, un filet de couleur de rubrique */
+h1 { font-size: 28px; font-weight: 700; padding-left: 12px; border-left: 4px solid var(--accent); margin: 4px 0 14px; }
+h2 { font-size: 19px; }
+.titre-groupe { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muet); margin: 26px 0 8px; }
+
+/* boutons : plats, teinte profonde, coins nets */
+.bouton, button.bouton {
+  --ombre: transparent;
+  background: color-mix(in srgb, var(--accent) 72%, #10142a);
+  color: #fff; box-shadow: none; border: 1px solid color-mix(in srgb, var(--accent) 55%, #10142a);
+  border-radius: var(--rayon); font-size: 16px; font-weight: 600; letter-spacing: 0.01em; padding: 13px 18px;
+  transition: background .15s, transform .08s;
+}
+.bouton:hover { background: color-mix(in srgb, var(--accent) 82%, #10142a); }
+.bouton:active { transform: scale(0.985); box-shadow: none; }
+.bouton.secondaire { background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--texte); border: 1px solid var(--trait); }
+.bouton.secondaire:hover { border-color: var(--accent); }
+.bouton.danger { background: #8f2327; border-color: #8f2327; }
+.bouton:focus-visible, .lien-carte:focus-visible, .reseau:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* cartes et listes */
+.lien-carte, li, .carte-technique, details.accordeon, .programme details {
+  border-radius: var(--rayon); box-shadow: none;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+.lien-carte { border-left-width: 4px; padding: 12px 14px; }
+.lien-carte strong { font-weight: 650; }
+.lien-carte small { color: var(--muet); }
+.chip, .puce-filtre { border-radius: 8px; box-shadow: none; font-weight: 600; }
+input, select, textarea { border-radius: 10px; }
+
+/* planches FFJudo */
+.planche { display: block; margin: 8px 0 4px; text-align: center; text-decoration: none; color: var(--muet); font-size: 13px; }
+.planche img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--trait); background: #fff; margin-bottom: 4px; }
+
+/* réseaux sociaux */
+.reseaux { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0 6px; }
+.reseau {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px;
+  color: var(--texte); background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--trait); text-decoration: none; font-size: 14px; font-weight: 600;
+}
+.reseau svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.reseau-instagram svg { stroke: #d6249f; } .reseau-facebook svg { stroke: #1877f2; }
+.reseau-whatsapp svg { stroke: #1fa855; } .reseau-site svg { stroke: var(--rouge); }
+body.accueil .reseau { background: rgba(10, 14, 30, 0.62); color: #fff; border-color: rgba(255,255,255,.28); backdrop-filter: blur(6px); }
+body.accueil .reseau svg { stroke: #fff; }
+
+/* page Compétitions allégée : seulement date, nom, lieu et décompte */
+body.page-competitions .competition .etiquette-serie,
+body.page-competitions .competition .detail,
+body.page-competitions .competition .petit { display: none; }
+body.page-competitions .resume { color: var(--muet); font-size: 14px; margin: 6px 0 10px; }
+
+/* =====================================================================
+   VERSION « FUTURISTE » (décembre 2026) : mode sombre néon par défaut.
+   Verre dépoli, filets lumineux cyan/rouge, grille discrète, titres en capitales fines.
+   Dernier bloc du fichier : il l'emporte sur les précédents. Le mode clair reste sobre.
+   ===================================================================== */
+:root[data-theme="dark"] {
+  --fond: #070a16; --fond-2: #0c1124; --surface: #0f1530; --surface-2: #151c3d;
+  --trait: rgba(120, 190, 255, 0.20); --texte: #e8eeff; --muet: #8e9bc7;
+  --neon: #38e1ff; --neon-2: #ff4d6d;
+  --halo-1: rgba(56, 225, 255, 0.16); --halo-2: rgba(255, 77, 109, 0.14);
+  --tissage: rgba(120, 190, 255, 0.035);
+  --filigrane: 0.13;
+  --jaune: #ffd84a; --orange: #ff9f45; --vert: #34e08f; --bleu: #4aa8ff; --violet: #b49cff;
+}
+:root[data-theme="dark"] body:not(.accueil) {
+  background-image:
+    linear-gradient(var(--tissage) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tissage) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+:root[data-theme="dark"] body:not(.accueil)::before { filter: drop-shadow(0 0 40px rgba(255, 60, 80, .35)); }
+
+/* titres */
+:root[data-theme="dark"] h1 {
+  border-left: 0; padding-left: 0; font-weight: 800; letter-spacing: 0.04em;
+  background: linear-gradient(90deg, #fff 30%, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-bottom: 8px; position: relative;
+}
+:root[data-theme="dark"] h1::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 64px; height: 3px; border-radius: 3px;
+  background: var(--accent); box-shadow: 0 0 12px var(--accent);
+}
+:root[data-theme="dark"] .titre-groupe { color: var(--neon); letter-spacing: 0.14em; font-size: 12px; }
+
+/* verre dépoli + filet lumineux */
+:root[data-theme="dark"] .lien-carte,
+:root[data-theme="dark"] li,
+:root[data-theme="dark"] .carte-technique,
+:root[data-theme="dark"] details.accordeon,
+:root[data-theme="dark"] .programme details,
+:root[data-theme="dark"] .formulaire {
+  background: linear-gradient(145deg, rgba(24, 34, 74, .62), rgba(10, 15, 36, .62));
+  border: 1px solid var(--trait); backdrop-filter: blur(10px) saturate(1.3); -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+:root[data-theme="dark"] .lien-carte { border-left: 3px solid var(--c, var(--accent)); transition: transform .12s, box-shadow .2s; }
+:root[data-theme="dark"] .lien-carte:hover, :root[data-theme="dark"] .lien-carte:active {
+  box-shadow: 0 0 0 1px var(--c, var(--accent)), 0 0 22px color-mix(in srgb, var(--c, var(--accent)) 45%, transparent);
+}
+:root[data-theme="dark"] .lien-carte strong { letter-spacing: 0.02em; }
+
+/* boutons : contour néon, remplissage translucide */
+:root[data-theme="dark"] .bouton, :root[data-theme="dark"] button.bouton {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 38%, #0a0f24), color-mix(in srgb, var(--accent) 18%, #0a0f24));
+  color: #fff; border: 1px solid color-mix(in srgb, var(--accent) 80%, white 0%);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, .12);
+  text-transform: none; letter-spacing: 0.03em;
+}
+:root[data-theme="dark"] .bouton:hover { box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 55%, transparent), inset 0 1px 0 rgba(255,255,255,.18); }
+:root[data-theme="dark"] .bouton.secondaire { background: rgba(15, 21, 48, .6); border: 1px solid var(--trait); box-shadow: none; color: var(--texte); }
+:root[data-theme="dark"] .bouton.secondaire:hover { border-color: var(--neon); box-shadow: 0 0 16px rgba(56, 225, 255, .3); }
+
+/* puces, menus, champs */
+:root[data-theme="dark"] .chip { background: rgba(15, 21, 48, .6); border-color: var(--trait); color: var(--texte); }
+:root[data-theme="dark"] .chip.actif { background: color-mix(in srgb, var(--c, var(--accent)) 70%, #0a0f24); color: #fff; box-shadow: 0 0 16px color-mix(in srgb, var(--c, var(--accent)) 55%, transparent); }
+:root[data-theme="dark"] select, :root[data-theme="dark"] input, :root[data-theme="dark"] textarea {
+  background: rgba(10, 15, 36, .75); color: var(--texte); border: 1px solid var(--trait);
+}
+:root[data-theme="dark"] select:focus, :root[data-theme="dark"] input:focus { outline: none; border-color: var(--neon); box-shadow: 0 0 0 3px rgba(56, 225, 255, .22); }
+
+/* barre du haut */
+:root[data-theme="dark"] .barre { background: rgba(7, 10, 22, .72); backdrop-filter: blur(14px); border-bottom: 1px solid var(--trait); }
+:root[data-theme="dark"] .barre a { background: rgba(15, 21, 48, .7); color: var(--texte); }
+
+/* compétitions : badge date lumineux */
+:root[data-theme="dark"] .date-badge { box-shadow: 0 0 18px color-mix(in srgb, var(--serie, var(--orange)) 55%, transparent); }
+:root[data-theme="dark"] .competition { border-left: 3px solid var(--serie, var(--orange)); }
+
+/* planches : cadre clair pour rester lisibles */
+:root[data-theme="dark"] .planche img { box-shadow: 0 0 0 1px var(--trait), 0 10px 30px rgba(0, 0, 0, .5); }
+
+/* réseaux */
+:root[data-theme="dark"] .reseau { background: rgba(15, 21, 48, .7); border-color: var(--trait); }
+:root[data-theme="dark"] .reseau:hover { border-color: var(--neon); box-shadow: 0 0 16px rgba(56, 225, 255, .35); }
+
+/* accueil : tuiles-médaillons avec halo, voile plus sombre pour l'ambiance */
+:root[data-theme="dark"] body.accueil { --voile: rgba(5, 8, 20, 0.55); }
+:root[data-theme="dark"] body.accueil .tuile .icone { box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 0 30px color-mix(in srgb, var(--c) 70%, transparent), 0 10px 24px rgba(0,0,0,.55); }
+:root[data-theme="dark"] body.accueil .entete-accueil h1 { background: none; color: #fff; -webkit-text-fill-color: #fff; letter-spacing: .06em; }
+:root[data-theme="dark"] body.accueil .entete-accueil h1::after { display: none; }
+:root[data-theme="dark"] body.accueil .entete-accueil img { filter: drop-shadow(0 0 14px rgba(255, 60, 80, .7)); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
