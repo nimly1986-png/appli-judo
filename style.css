@@ -1383,3 +1383,119 @@ body.accueil .tuiles .tuile, :root[data-theme="dark"] body.accueil .tuiles .tuil
 html, body { overflow-x: hidden; }
 body.accueil .btn-fond { display: none; }
 body.accueil { padding-top: calc(28px + env(safe-area-inset-top)); } .guirlande { display: none; }
+
+/* =====================================================================
+   STYLE « MARINE ET OR » (décembre 2026, version 4 choisie par le club)
+   Bleu nuit profond, filets dorés, titres à empattement, logo du club en filigrane.
+   Dernier bloc du fichier : il remplace le style PlanSAMU / néon en mode sombre.
+   ===================================================================== */
+:root[data-theme="dark"] {
+  --fond: #060c1c; --fond-2: #0b1730; --surface: #0f1c3a; --surface-2: #14264d;
+  --texte: #f1e7cf; --muet: #9aa3bd; --trait: rgba(217, 180, 90, 0.34);
+  --or: #d9b45a; --or-clair: #f5e6b8; --neon: #d9b45a; --filigrane: 0.18;
+}
+:root[data-theme="dark"] body { background: linear-gradient(180deg, #0b1730, #060c1c) fixed; color: var(--texte); --accent: #d9b45a !important; }
+:root[data-theme="dark"] #ciel { display: none; }
+:root[data-theme="dark"] body:not(.accueil) { background-image: linear-gradient(180deg, #0b1730, #060c1c); }
+:root[data-theme="dark"] body::before { filter: drop-shadow(0 0 30px rgba(217, 180, 90, .25)); }
+
+/* titres à empattement, or */
+:root[data-theme="dark"] h1, :root[data-theme="dark"] h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; color: var(--or-clair); -webkit-text-fill-color: var(--or-clair); letter-spacing: 0.04em; }
+:root[data-theme="dark"] h1::after { background: var(--or); width: 54px; height: 2px; }
+:root[data-theme="dark"] .titre-groupe { color: var(--or); font-family: inherit; }
+
+/* cartes : fines, filet or, coins peu arrondis */
+:root[data-theme="dark"] .lien-carte, :root[data-theme="dark"] li, :root[data-theme="dark"] .carte-technique,
+:root[data-theme="dark"] details.accordeon, :root[data-theme="dark"] .programme details, :root[data-theme="dark"] .formulaire {
+  background: rgba(15, 28, 58, 0.55); border: 1px solid var(--trait); border-radius: 6px; backdrop-filter: none;
+}
+:root[data-theme="dark"] .lien-carte { --c: #d9b45a !important; }
+:root[data-theme="dark"] .lien-carte::before { background: var(--or); width: 3px; }
+:root[data-theme="dark"] .lien-carte strong { font-family: Georgia, "Times New Roman", serif; font-weight: 400; color: var(--or-clair); font-size: 17px; }
+:root[data-theme="dark"] .lien-carte small { color: var(--muet); }
+
+/* boutons : or plein (principal) ou contour or (secondaire) */
+:root[data-theme="dark"] .bouton, :root[data-theme="dark"] button.bouton {
+  background: linear-gradient(180deg, #e6c470, #c9a145); color: #0b1730; border: 0; border-radius: 6px;
+  font-weight: 700; letter-spacing: 0.04em; box-shadow: 0 0 18px rgba(217, 180, 90, .22);
+}
+:root[data-theme="dark"] .bouton.secondaire { background: transparent; color: var(--or); border: 1px solid var(--trait); box-shadow: none; }
+:root[data-theme="dark"] .bouton.danger { background: #8f2327; color: #fff; }
+:root[data-theme="dark"] .chip, :root[data-theme="dark"] .puce-filtre { border-radius: 4px; background: rgba(15, 28, 58, .7); border: 1px solid var(--trait); color: var(--texte); }
+:root[data-theme="dark"] .chip.actif { background: var(--or); color: #0b1730; box-shadow: none; }
+:root[data-theme="dark"] .barre { background: rgba(6, 12, 28, .85); border-bottom: 1px solid var(--trait); }
+:root[data-theme="dark"] .barre a { border-radius: 4px; color: var(--or); background: transparent; border: 1px solid var(--trait); }
+:root[data-theme="dark"] select, :root[data-theme="dark"] input, :root[data-theme="dark"] textarea { border-radius: 6px; border-color: var(--trait); background: rgba(6, 12, 28, .8); }
+:root[data-theme="dark"] select:focus, :root[data-theme="dark"] input:focus { border-color: var(--or); box-shadow: 0 0 0 3px rgba(217, 180, 90, .2); }
+:root[data-theme="dark"] .reseau { border-radius: 4px; background: transparent; border-color: var(--trait); color: var(--or); letter-spacing: .06em; }
+:root[data-theme="dark"] .reseau svg { stroke: var(--or) !important; }
+:root[data-theme="dark"] .planche img { box-shadow: 0 0 0 1px var(--trait); border-radius: 4px; }
+:root[data-theme="dark"] .competition { border-left: 3px solid var(--or); }
+:root[data-theme="dark"] .date-badge { box-shadow: none; }
+
+/* ---------- Accueil : logo en tête, quatre cartes à filet or ---------- */
+body.accueil::before { background: url("logo-club.png") center 58% / min(125vw, 700px) no-repeat !important; opacity: .13; }
+body.accueil .entete-accueil { display: block; text-align: center; padding-top: 6px; }
+body.accueil .entete-accueil img { display: block !important; width: 124px; height: 124px; margin: 0 auto 6px; object-fit: contain; filter: drop-shadow(0 0 18px rgba(217, 180, 90, .45)); }
+body.accueil .entete-accueil h1 { font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 400; letter-spacing: 0.2em; color: #d9b45a; -webkit-text-fill-color: #d9b45a; }
+body.accueil .entete-accueil h1 strong { font-weight: 400; }
+body.accueil .devise { font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #a9a58f; font-style: normal; margin-top: 4px; }
+body.accueil .tuiles > .medaillon { display: none; }
+body.accueil .tuiles .tuile, :root[data-theme="dark"] body.accueil .tuiles .tuile.tuile-grade {
+  background: rgba(15, 28, 58, 0.72) !important; border: 1px solid rgba(217, 180, 90, .55); border-radius: 6px; box-shadow: none;
+  align-items: center !important; justify-content: center !important; text-align: center !important; min-height: 150px; padding: 18px 10px; gap: 8px;
+}
+body.accueil .tuile .icone { position: static; width: 46px; height: 46px; margin: 0; }
+body.accueil .tuile .icone svg { stroke: #d9b45a; stroke-width: 1.8; }
+body.accueil .tuile .libelle { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 18px; color: #f5e6b8; align-items: center; }
+body.accueil .tuile .detail { color: #9aa3bd; font-size: 12px; opacity: 1; }
+body.accueil .reseau { background: transparent; color: #d9b45a; border-color: rgba(217, 180, 90, .45); }
+body.accueil .reseau svg { stroke: #d9b45a; }
+.lien-discret { text-align: center; margin: 22px 0 6px; font-size: 13px; }
+.lien-discret a { color: var(--muet); text-decoration: underline; text-underline-offset: 3px; }
+body.accueil .entete-accueil h1 strong { margin-left: 0.4em; }
+:root[data-theme="dark"] body, :root[data-theme="dark"] body:not(.accueil) {
+  background: linear-gradient(180deg, #0b1730, #060c1c) no-repeat fixed !important; background-color: #060c1c !important;
+}
+:root[data-theme="dark"] body:not(.accueil)::before { opacity: var(--filigrane); }
+/* le fond est porté par la racine : le logo (z-index -1) s'affiche donc au-dessus du fond */
+:root[data-theme="dark"] { background: linear-gradient(180deg, #0b1730, #060c1c) no-repeat fixed #060c1c !important; }
+:root[data-theme="dark"] body, :root[data-theme="dark"] body:not(.accueil) { background: transparent !important; }
+
+/* ----- Planning : légende compacte ----- */
+.legende-cours { margin-top: 8px; }
+.legende-puces { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; }
+.legende-puce { display: inline-flex; align-items: center; gap: 6px; }
+.legende-puce .legende-point { margin-top: 0; width: 11px; height: 11px; }
+.legende-detail { margin-top: 8px; font-size: 13px; }
+.legende-detail summary { cursor: pointer; color: var(--muet); }
+.legende-detail p { margin: 6px 0 0; }
+
+/* ----- Ceintures dessinées (passage de grade) ----- */
+.ico-ceinture { display: inline-flex; width: 64px; justify-content: center; }
+.ceinture { width: 58px; height: 44px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
+
+/* ----- Titres de groupe centrés, en capitales fines avec filets ----- */
+.titre-groupe, :root[data-theme="dark"] .titre-groupe {
+  display: flex; align-items: center; gap: 12px; justify-content: center; text-align: center;
+  font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 400; letter-spacing: 0.08em;
+  text-transform: none; color: var(--or-clair, var(--texte)); margin: 30px 0 12px;
+}
+.titre-groupe::before, .titre-groupe::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--or, var(--accent))); }
+.titre-groupe::after { transform: scaleX(-1); }
+body.page-infos h1, body.page-infos > p { text-align: center; }
+body.page-infos h1::after { left: 50%; transform: translateX(-50%); }
+
+/* ----- Devenir professeur : un seul diplôme affiché ----- */
+.choix-diplome { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 6px; }
+.choix-diplome button {
+  font: inherit; padding: 14px 8px; border-radius: 6px; cursor: pointer; text-align: center; color: var(--texte);
+  background: rgba(15, 28, 58, 0.55); border: 1px solid var(--trait, rgba(128,128,128,.4));
+}
+.choix-diplome button strong { display: block; font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 18px; color: var(--or-clair, var(--texte)); }
+.choix-diplome button small { color: var(--muet); }
+.choix-diplome button[aria-pressed="true"] { border-color: var(--or, var(--accent)); box-shadow: 0 0 0 1px var(--or, var(--accent)); }
+.diplome { display: none; margin-top: 16px; }
+.diplome.actif { display: block; }
+body.page-infos h1 { justify-content: center; }
+:root[data-theme] body.page-infos h1::after { left: 50%; transform: translateX(-50%); }

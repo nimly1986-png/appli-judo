@@ -85,7 +85,7 @@ function dessinerMenus(mes) {
   }
   // 1) Pour qui ?  (un seul menu, rangé par groupes)
   const quis = [{ cle: "tous", texte: "👥 Tout le monde" }];
-  fiches.forEach(function (f) { quis.push({ cle: "f" + f.id, texte: "🥋 " + f.prenom, groupe: "Mes judokas" }); });
+  // (la liste « Mes judokas » reviendra avec la connexion individuelle)
   TOUTES_CATEGORIES.forEach(function (n) { quis.push({ cle: "c" + n, texte: libelleCategorie(n), groupe: "Par catégorie d'âge" }); });
   creerMenu(document.getElementById("qui"), "Pour qui ?", quis, qui, function (v) { qui = v; ecrireMemo("quiCompetitions", v); jourChoisi = null; afficher(); });
   return;

@@ -11,7 +11,7 @@
      - Décor : aube sur des montagnes, soleil et rayons, tatami en perspective, brume.
      - Logo : disque rouge avec épaisseur, judokas, kanji et nom du club, chacun à sa profondeur
        et avec une tranche (épaisseur), qui arrivent en volant puis s'assemblent.
-     - Pétales de cerisier flottants (flou de profondeur), onde de choc et flash à l'impact.
+     - (pétales retirés) onde de choc et flash à l'impact.
      - La caméra suit le doigt, la souris ou l'inclinaison du téléphone.
      - Un toucher fait traverser le logo pour entrer. Si la 3D n'est pas disponible,
        la version simple (ouverture-3d-simple.html) prend le relais.
@@ -395,7 +395,7 @@ void main() {
     gl.bindBuffer(gl.ARRAY_BUFFER, petalBuf); loc = gl.getAttribLocation(pp.p, "aSeed"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, 0, 0);
     gl.uniformMatrix4fv(pp.u.uVP, false, VP); gl.uniform1f(pp.u.uTime, T); gl.uniform1f(pp.u.uPx, H / (2 * TANH)); gl.uniform1f(pp.u.uFocus, dist);
     gl.uniform1f(pp.u.uAlpha, smooth(0.6, 2.2, T));
-    gl.drawArrays(gl.POINTS, 0, NP); gl.depthMask(true);
+    gl.depthMask(true); /* pétales retirés à la demande du club */
 
     // 4. onde de choc, flash et fondu blanc
     gl.disable(gl.DEPTH_TEST);

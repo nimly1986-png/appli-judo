@@ -65,21 +65,24 @@ function dessinerHoraires() {
   cal.appendChild(corps);
   zone.appendChild(cal);
 
-  // légende : qui vient à quel cours, et quand
+  // légende compacte : une pastille par cours, horaires détaillés repliés
   const leg = creer("div", "legende-cours");
+  const puces = creer("div", "legende-puces");
   noms.forEach(function (nom) {
-    const lignes = COURS.filter(function (c) { return c.nom === nom; });
-    const p = creer("div", "legende-ligne");
+    const p = creer("span", "legende-puce");
     const pastille = creer("span", "legende-point"); pastille.style.background = couleurDe(nom, noms);
-    p.appendChild(pastille);
-    const t = creer("div");
-    t.appendChild(creer("strong", "", nom));
-    const quand = [];
-    lignes.forEach(function (c) { quand.push(c.jour + " " + c.debut + "–" + c.fin); });
-    t.appendChild(creer("p", "petit", quand.join(" · ")));
-    p.appendChild(t);
-    leg.appendChild(p);
+    p.appendChild(pastille); p.appendChild(document.createTextNode(nomCourt(nom)));
+    puces.appendChild(p);
   });
+  leg.appendChild(puces);
+  const det = creer("details", "legende-detail");
+  det.appendChild(creer("summary", "", "Voir tous les horaires"));
+  noms.forEach(function (nom) {
+    const quand = COURS.filter(function (c) { return c.nom === nom; }).map(function (c) { return c.jour + " " + c.debut + "–" + c.fin; });
+    const p = creer("p", "petit"); p.appendChild(creer("strong", "", nom + " : ")); p.appendChild(document.createTextNode(quand.join(" · ")));
+    det.appendChild(p);
+  });
+  leg.appendChild(det);
   zone.appendChild(leg);
 }
 
