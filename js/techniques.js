@@ -1,7 +1,7 @@
 // Catalogue des techniques : choix de la ceinture, filtre par famille.
 const ORDRE = NIVEAUX.map(function (n) { return n.cle; });
 // ceinture actuelle -> programme à préparer (la ceinture suivante)
-const SUIVANTE = { "Blanche": "jaune", "Blanche-jaune": "jaune", "Jaune": "orange", "Jaune-orange": "orange",
+const SUIVANTE = { "Blanche": "jaune", "Blanche liseret jaune": "jaune", "Blanche-jaune": "jaune", "Jaune": "orange", "Jaune-orange": "orange",
   "Orange": "verte", "Orange-verte": "verte", "Verte": "bleue", "Bleue": "marron", "Marron": "dan1", "Noire": "dan1" };
 
 // couleur de chaque ceinture : les mêmes variables que le reste de l'appli (passage de grade, lexique)

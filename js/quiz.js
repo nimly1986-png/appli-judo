@@ -1,7 +1,7 @@
 // Quiz : mélange des techniques (jusqu'à la ceinture choisie) et du lexique.
 const NB_QUESTIONS = 10;
 const ORDRE = NIVEAUX.map(function (n) { return n.cle; });
-const SUIVANTE = { "Blanche": "jaune", "Blanche-jaune": "jaune", "Jaune": "orange", "Jaune-orange": "orange",
+const SUIVANTE = { "Blanche": "jaune", "Blanche liseret jaune": "jaune", "Blanche-jaune": "jaune", "Jaune": "orange", "Jaune-orange": "orange",
   "Orange": "verte", "Orange-verte": "verte", "Verte": "bleue", "Bleue": "marron", "Marron": "dan1", "Noire": "dan1" };
 const COULEUR = { jaune: "var(--jaune)", orange: "var(--orange)", verte: "var(--vert)", bleue: "var(--bleu)", marron: "var(--marron)", dan1: "var(--noire)", dan2: "var(--noire)", dan3: "var(--noire)" };
 let niveau = "jaune";

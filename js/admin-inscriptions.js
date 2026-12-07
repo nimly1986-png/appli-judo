@@ -23,7 +23,7 @@ const OPTIONS = {
 };
 // Colonnes « ceinture » du tableur -> ceinture de l'application
 const COLONNES_CEINTURES = [
-  ["Blanche", "Blanche"], ["1 liseret jaune", "Blanche"], ["Blanche/Jaune", "Blanche-jaune"], ["Jaune", "Jaune"],
+  ["Blanche", "Blanche"], ["1 liseret jaune", "Blanche liseret jaune"], ["Blanche/Jaune", "Blanche-jaune"], ["Jaune", "Jaune"],
   ["Jaune/Orange", "Jaune-orange"], ["Orange", "Orange"], ["Orange/Verte", "Orange-verte"], ["Verte", "Verte"],
   ["Verte/Bleue", "Verte-bleue"], ["Bleue", "Bleue"], ["Violette", "Bleue"], ["Marron", "Marron"],
   ["1er Dan", "Noire", 1], ["2eme Dan", "Noire", 2]
@@ -37,6 +37,7 @@ function norm(t) { return String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "
 let dossiers = [];
 try { dossiers = JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) { dossiers = []; }
 function sauver() {
+  dossiers.forEach(coderNoms);        // en ligne : noms codés (3 lettres + initiale), voir judo-commun.js
   try { localStorage.setItem(CLE, JSON.stringify(dossiers)); }
   catch (e) { alert("Impossible d'enregistrer : le stockage de l'appareil est plein ou bloqué."); }
 }
@@ -144,6 +145,7 @@ $("import-xlsx").addEventListener("change", async function (e) {
       x.ceinture = cc[1]; if (cc[2]) { x.dan = cc[2]; }
       x.datesCeintures[cc[0]] = dateExcel(v) || "obtenue";
     });
+    coderNoms(x);                     // en ligne : codé avant la comparaison, pour ne pas créer de doublon
     // déjà présent ? on complète seulement les cases vides (ce qui a été saisi ici est gardé)
     const deja = dossiers.find(function (d) { return norm(d.prenom) === norm(x.prenom) && norm(d.nom) === norm(x.nom) && (!d.naissance || !x.naissance || d.naissance === x.naissance); });
     if (deja) {
@@ -160,7 +162,11 @@ $("import-xlsx").addEventListener("change", async function (e) {
   });
   sauver();
   sortie.textContent = "✅ " + ajoutes + " dossier(s) ajouté(s), " + completes + " complété(s), " + ignores + " déjà à jour. Pensez à vérifier chaque dossier avant validation.";
-  afficherListe();
+  if (enLigne()) {
+  const n = el("p", "avertissement", "🔒 Version en ligne : les noms sont enregistrés codés (3 premières lettres du nom + initiale du prénom). Les noms complets restent sur le PC du club.");
+  $("vue-liste").insertBefore(n, $("vue-liste").children[1]);
+}
+afficherListe();
 });
 
 // =====================================================================
@@ -283,6 +289,10 @@ function changer() {
   courant.modifieLe = new Date().toISOString();
   sauver(); afficherDossier();
 }
+// en ligne, le nom saisi est codé quand on quitte le champ
+["nom", "prenom", "representant", "c2-nom"].forEach(function (id) {
+  $(id).addEventListener("change", function () { if (enLigne()) { remplirChamps(); } });
+});
 function afficherDossier() {
   const d = courant;
   // en-tête
@@ -392,4 +402,8 @@ $("export").addEventListener("click", function () {
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
 });
 
+if (enLigne()) {
+  const n = el("p", "avertissement", "🔒 Version en ligne : les noms sont enregistrés codés (3 premières lettres du nom + initiale du prénom). Les noms complets restent sur le PC du club.");
+  $("vue-liste").insertBefore(n, $("vue-liste").children[1]);
+}
 afficherListe();

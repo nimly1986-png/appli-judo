@@ -30,6 +30,7 @@ function libelleCategorie(nom, avecAnnees) {
 
 const ceintures = [
   { nom: "Blanche", couleurs: ["#ffffff"] },
+  { nom: "Blanche liseret jaune", couleurs: ["#ffffff", "#f1c40f"], liseret: true },
   { nom: "Blanche-jaune", couleurs: ["#ffffff", "#f1c40f"] },
   { nom: "Jaune", couleurs: ["#f1c40f"] },
   { nom: "Jaune-orange", couleurs: ["#f1c40f", "#e67e22"] },
@@ -65,6 +66,33 @@ function manquePourValider(f) {
 }
 function reglementRecu(f) { return !!(f.reglement && f.reglement.recu); }
 
+// ----- Protection des noms -----
+// Version en ligne (GitHub Pages) : aucun nom complet n'est enregistré.
+// NOM -> 3 premières lettres, prénom -> initiale (ex. « DUPONT Marie » -> « DUP » « M. »).
+// Sur le PC (Live Server, adresse 127.0.0.1 ou réseau local), les noms restent complets.
+function enLigne() {
+  const h = location.hostname;
+  return !(h === "" || h === "localhost" || h === "127.0.0.1" || h === "[::1]" ||
+    /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h));
+}
+function nomCode(nom) { return String(nom || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase(); }
+function prenomCode(prenom) { const t = String(prenom || "").trim(); return t ? t.charAt(0).toUpperCase() + "." : ""; }
+// « Nom Prénom » d'une autre personne (représentant, contact) -> « NOM P. »
+function personneCodee(texte) {
+  const mots = String(texte || "").trim().split(/\s+/).filter(Boolean);
+  if (!mots.length) { return ""; }
+  return nomCode(mots[0]) + (mots[1] ? " " + prenomCode(mots[1]) : "");
+}
+function estCodeNom(nom, prenom) { return String(nom || "").length <= 3 && String(prenom || "").length <= 2; }
+// Code les noms d'une fiche ou d'un dossier (seulement en ligne) ; renvoie l'objet
+function coderNoms(x) {
+  if (!enLigne() || !x) { return x; }
+  if (!estCodeNom(x.nom, x.prenom)) { x.nom = nomCode(x.nom); x.prenom = prenomCode(x.prenom); }
+  ["contacts", "representant"].forEach(function (k) { if (x[k] && x[k].length > 6) { x[k] = personneCodee(x[k]); } });
+  if (x.contact2 && x.contact2.nom && x.contact2.nom.length > 6) { x.contact2.nom = personneCodee(x.contact2.nom); }
+  return x;
+}
+
 // ----- Lire et enregistrer les fiches (dans le navigateur de l'appareil) -----
 function lireFiches() {
   try {
@@ -84,6 +112,7 @@ function lireFiches() {
 }
 
 function enregistrerFiches(liste) {
+  liste.forEach(coderNoms);           // en ligne : jamais de nom complet enregistré
   try {
     localStorage.setItem("fiches", JSON.stringify(liste));
     return true;
@@ -130,7 +159,9 @@ function trouverCeinture(nom) {
 // Colore un élément avec la couleur (ou les deux couleurs) d'une ceinture
 function colorer(element, nomCeinture) {
   const ceinture = trouverCeinture(nomCeinture);
-  if (ceinture.couleurs.length === 1) {
+  if (ceinture.liseret) {            // ceinture blanche avec une fine bande jaune au milieu
+    element.style.background = "linear-gradient(90deg, #ffffff 40%, " + ceinture.couleurs[1] + " 40% 60%, #ffffff 60%)";
+  } else if (ceinture.couleurs.length === 1) {
     element.style.background = ceinture.couleurs[0];
   } else {
     element.style.background =
