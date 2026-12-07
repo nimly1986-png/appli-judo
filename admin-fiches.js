@@ -33,7 +33,6 @@ function ficheDuFormulaire() {
     ceinture: menuCeinture.value,
     licence: champ("licence").value.trim(),
     entree: champ("entree").value.trim(),
-    poids: champ("poids").value.trim(),
     contacts: champ("contacts").value.trim(),
     email: champ("email").value.trim(),
     telephone: champ("telephone").value.trim(),
@@ -54,6 +53,7 @@ function ficheDuFormulaire() {
     cotisation: champ("cotisation").value === "" ? null : Number(champ("cotisation").value),
     certificatMedical: champ("certificat-medical").checked,
     attestationEntreprise: champ("attestation-entreprise").checked,
+    certificatDate: champ("certificat-date").value,
     cours: champ("cours").value, sexe: champ("sexe").value,
     adresse: champ("adresse").value.trim(), ville: champ("ville").value.trim(),
     contact2: { nom: champ("contact2-nom").value.trim(), telephone: champ("contact2-tel").value.trim(), email: champ("contact2-email").value.trim() },
@@ -208,12 +208,12 @@ function majApercu() {
 }
 
 function viderFormulaire() {
-  for (const id of ["prenom", "nom", "naissance", "licence", "entree", "poids", "contacts", "photo"]) {
+  for (const id of ["prenom", "nom", "naissance", "licence", "entree", "contacts", "photo"]) {
     champ(id).value = "";
   }
   for (const id of ["email", "telephone", "relance", "nb-cheques", "cotisation", "adresse", "ville", "contact2-nom", "contact2-tel", "contact2-email", "commentaires"]) { champ(id).value = ""; }
   champ("cours").value = ""; champ("sexe").value = "";
-  champ("certificat-medical").checked = false; champ("attestation-entreprise").checked = false;
+  champ("certificat-medical").checked = false; champ("attestation-entreprise").checked = false; champ("certificat-date").value = "";
   champ("certificat").checked = false;
   champ("reglement-recu").checked = false;
   document.querySelectorAll("#modes input").forEach(function (c) { c.checked = false; });
@@ -415,12 +415,12 @@ function commencerModification(f) {
   menuCeinture.value = f.ceinture || ceintures[0].nom;
   champ("licence").value = f.licence || "";
   champ("entree").value = f.entree || "";
-  champ("poids").value = f.poids || "";
   champ("dan").value = String(f.dan || 1); champ("dan-date").value = f.danDate || ""; champ("points-uv3").value = f.pointsUV3 || "";
   uvCourantes = Object.assign({}, f.uv || {}); valideeCourante = !!f.validee;
   champ("cotisation").value = f.cotisation == null ? "" : f.cotisation;
   champ("certificat-medical").checked = !!f.certificatMedical;
   champ("attestation-entreprise").checked = !!f.attestationEntreprise;
+  champ("certificat-date").value = f.certificatDate || "";
   champ("cours").value = f.cours || ""; champ("sexe").value = f.sexe || "";
   champ("adresse").value = f.adresse || ""; champ("ville").value = f.ville || "";
   const c2 = f.contact2 || {};
@@ -448,7 +448,7 @@ function commencerModification(f) {
 }
 
 // ----- Réactions de la page -----
-for (const id of ["dan", "dan-date", "points-uv3", "prenom", "nom", "naissance", "ceinture", "licence", "entree", "poids", "contacts", "email", "telephone", "certificat", "reglement-recu", "relance"]) {
+for (const id of ["dan", "dan-date", "points-uv3", "prenom", "nom", "naissance", "ceinture", "licence", "entree", "contacts", "email", "telephone", "certificat", "reglement-recu", "relance"]) {
   champ(id).addEventListener("input", majApercu);
 }
 document.querySelectorAll("#modes input").forEach(function (c) { c.addEventListener("change", function () { if (c.value === "cheques" && c.checked && !nombreCheques()) { champ("nb-cheques").value = 1; } majReglement(); }); });
@@ -525,7 +525,7 @@ champ("import-fichier").addEventListener("change", function (e) {
       if (!x || !x.prenom || !x.nom || !x.naissance) { return; }
       const dejaLa = trouver(x);
       if (dejaLa && complet(x)) {                      // le tableur complète la fiche sans écraser ce qui a été saisi à la main
-        const garde = { id: dejaLa.id, photo: dejaLa.photo, poids: dejaLa.poids, licence: dejaLa.licence, entree: dejaLa.entree, uv: dejaLa.uv, pointsUV3: dejaLa.pointsUV3, validee: dejaLa.validee };
+        const garde = { id: dejaLa.id, photo: dejaLa.photo, licence: dejaLa.licence, entree: dejaLa.entree, uv: dejaLa.uv, pointsUV3: dejaLa.pointsUV3, validee: dejaLa.validee };
         const ceintureAvant = dejaLa.ceintureAVerifier ? null : dejaLa.ceinture;
         Object.assign(dejaLa, x, garde);
         if (ceintureAvant) { dejaLa.ceinture = ceintureAvant; }
@@ -540,7 +540,7 @@ champ("import-fichier").addEventListener("change", function (e) {
       }
       const fiche = Object.assign({
         id: Date.now() + i, prenom: x.prenom, nom: x.nom, naissance: x.naissance,
-        ceinture: x.ceinture || ceintures[0].nom, licence: x.licence || "", entree: "", poids: "",
+        ceinture: x.ceinture || ceintures[0].nom, licence: x.licence || "", entree: "",
         contacts: "", email: "", telephone: "", certificat: false, photo: "",
         reglement: { recu: false, modes: [], cheques: [], paiements: {}, relance: "" }
       }, complet(x) ? x : {});

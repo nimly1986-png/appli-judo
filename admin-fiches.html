@@ -41,9 +41,6 @@
     <label>Au club depuis (année d'inscription)
       <input id="entree" type="number" inputmode="numeric" min="1960" max="2100" step="1" placeholder="ex : 2019">
     </label>
-    <label>Poids (kg)
-      <input id="poids" type="number" min="0" max="200" step="0.1" inputmode="decimal">
-    </label>
     <label>Photo (facultative)
       <input id="photo" type="file" accept="image/*">
     </label>
@@ -68,6 +65,9 @@
       <legend>Dossier</legend>
       <label class="case"><input type="checkbox" id="certificat"> Certificat médical / attestation reçu</label>
       <label class="case"><input type="checkbox" id="certificat-medical"> dont certificat médical (sinon attestation sur l'honneur)</label>
+      <label>Date du certificat ou de l'attestation (pas son contenu)
+        <input type="date" id="certificat-date">
+      </label>
       <label class="case"><input type="checkbox" id="attestation-entreprise"> Attestation employeur demandée</label>
       <label>Cours
         <select id="cours"><option value="">—</option><option>Baby Judo</option><option>Mini-Poussins</option><option>Poussins Benjamins</option><option>Ados Adultes</option></select>

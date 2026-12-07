@@ -14,7 +14,7 @@
   const plus = document.createElement("details");
   plus.className = "repli-filtre";
   plus.innerHTML = "<summary>➕ Plus d'infos (facultatif)</summary>";
-  ["entree", "poids", "photo"].forEach(function (id) { plus.appendChild(document.getElementById(id).closest("label")); });
+  ["entree", "photo"].forEach(function (id) { plus.appendChild(document.getElementById(id).closest("label")); });
   plus.appendChild(document.getElementById("retirer-photo"));
   etapes[0].appendChild(plus);
 

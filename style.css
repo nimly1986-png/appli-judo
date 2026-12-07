@@ -1162,10 +1162,6 @@ h2 { font-size: 19px; }
 .chip, .puce-filtre { border-radius: 8px; box-shadow: none; font-weight: 600; }
 input, select, textarea { border-radius: 10px; }
 
-/* planches FFJudo */
-.planche { display: block; margin: 8px 0 4px; text-align: center; text-decoration: none; color: var(--muet); font-size: 13px; }
-.planche img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--trait); background: #fff; margin-bottom: 4px; }
-
 /* réseaux sociaux */
 .reseaux { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0 6px; }
 .reseau {
@@ -1262,9 +1258,6 @@ body.page-competitions .resume { color: var(--muet); font-size: 14px; margin: 6p
 /* compétitions : badge date lumineux */
 :root[data-theme="dark"] .date-badge { box-shadow: 0 0 18px color-mix(in srgb, var(--serie, var(--orange)) 55%, transparent); }
 :root[data-theme="dark"] .competition { border-left: 3px solid var(--serie, var(--orange)); }
-
-/* planches : cadre clair pour rester lisibles */
-:root[data-theme="dark"] .planche img { box-shadow: 0 0 0 1px var(--trait), 0 10px 30px rgba(0, 0, 0, .5); }
 
 /* réseaux */
 :root[data-theme="dark"] .reseau { background: rgba(15, 21, 48, .7); border-color: var(--trait); }
@@ -1429,7 +1422,6 @@ body.accueil { padding-top: calc(28px + env(safe-area-inset-top)); } .guirlande 
 :root[data-theme="dark"] select:focus, :root[data-theme="dark"] input:focus { border-color: var(--or); box-shadow: 0 0 0 3px rgba(217, 180, 90, .2); }
 :root[data-theme="dark"] .reseau { border-radius: 4px; background: transparent; border-color: var(--trait); color: var(--or); letter-spacing: .06em; }
 :root[data-theme="dark"] .reseau svg { stroke: var(--or) !important; }
-:root[data-theme="dark"] .planche img { box-shadow: 0 0 0 1px var(--trait); border-radius: 4px; }
 :root[data-theme="dark"] .competition { border-left: 3px solid var(--or); }
 :root[data-theme="dark"] .date-badge { box-shadow: none; }
 

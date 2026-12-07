@@ -73,6 +73,8 @@ function lireFiches() {
     let modifie = false;
     liste.forEach(function (f, i) {
       if (!f.id) { f.id = Date.now() + i; modifie = true; }
+      // RGPD (minimisation) : le poids n'est plus collecté ; on efface celui des anciennes fiches
+      if ("poids" in f) { delete f.poids; modifie = true; }
     });
     if (modifie) { localStorage.setItem("fiches", JSON.stringify(liste)); }
     return liste;
@@ -179,7 +181,6 @@ function creerCarte(fiche) {
   puces.appendChild(creer("span", "puce", "🏷️ " + calculerCategorie(fiche.naissance)));
   const age = calculerAge(fiche.naissance);
   if (age !== null) { puces.appendChild(creer("span", "puce", "🎂 " + age + " ans")); }
-  if (fiche.poids) { puces.appendChild(creer("span", "puce", "⚖️ " + fiche.poids + " kg")); }
   carte.appendChild(puces);
 
   const ligneCeinture = creer("div", "ceinture-ligne");

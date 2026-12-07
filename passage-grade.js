@@ -29,14 +29,12 @@ const KATAME_NO_KATA = {
 
 const GRADES = [
   { cle: "1", nom: "1er dan",
-    planches: [["Nage-waza : programme technique du 1er dan", "img/planches/dan1-nage.jpg"], ["Nage-no-kata : les 5 séries (3 premières pour le 1er dan)", "img/planches/nage-no-kata.jpg"]],
     cond: ["Présentation aux épreuves : être né en 2012 ou avant, dès l'homologation de la ceinture marron.", "Homologation du grade : à partir de 15 ans révolus, après 1 an de ceinture marron.", "Justifier d'au moins 2 licences FFJDA (ou d'une fédération affiliée à la FIJ ou à la fédération internationale de jujitsu) à la date de la première épreuve."],
     uv: [["UV1 — Kata", ["Présenter les 3 premières séries du nage-no-kata dans le rôle de tori, avec une série choisie par le jury dans le rôle de uke.", "Les candidats de 40 ans et plus sont exemptés du rôle de uke.", "Équivalence : podiums des championnats de France de kata (à demander à l'examen)."]], ["UV2 — Technique", ["6 techniques en nage-waza et 4 techniques en ne-waza, choisies par le jury dans l'annexe 1. Le jury impose des techniques qui couvrent l'ensemble des familles.", "Nage-waza en déplacement, dans un contexte dynamique (déplacements, enchaînements). Ne-waza en situation d'étude (par exemple renversement, position quadrupédique).", "Une méconnaissance est acceptée dans chacun des deux domaines. Durée de l'épreuve : 5 minutes maximum."]], ["UV3 — Efficacité", ["1re option, efficacité sportive : 100 points en relation grade-championnat ou en shiai / test d'efficacité judo, sur plusieurs épreuves ; ou 5 victoires consécutives par ippon (10 points) ou waza-ari (7 points) totalisant au moins 44 points dans une seule compétition.", "2e option, efficacité combinée : A) 20 points en shiai / test d'efficacité et/ou relation grade-championnat (les candidats de 40 ans et plus en sont dispensés) ; B) uchi-komi en déplacement de 1 min 30 sur 2 techniques différentes (1 sur avancée, 1 sur recul), nage-komi en déplacement, et 2 exercices d'application de type kakari-geiko et/ou yaku-soku-geiko de 2 min.", "Cette UV n'est pas fractionnable."]], ["UV4 — Engagement", ["Une demi-journée de stage ou de mise en situation comme commissaire sportif ou arbitre.", "Équivalences : commissaire sportif ou arbitre départemental en activité ; participation à la coupe du jeune officiel. Validation par l'OTD, résultat saisi sur l'extranet.", "Une UV4 acquise pour le 1er dan est équivalente en judo, jujitsu traditionnel, jiu-jitsu brésilien et jujitsu contact."]]],
     nage: ["Haraï-goshi", "Ippon-seoi-nage", "De-ashi-barai", "Sumi-gaeshi", "Kubi-nage", "Kata-guruma", "Hiza-guruma", "Tomoe-nage", "Koshi-guruma", "Uki-otoshi", "Sasae-tsurikomi-ashi", "O-goshi", "Tai-otoshi", "Ko-soto-gari", "Tsurikomi-goshi", "Morote-seoi-nage", "Ko-uchi-gari", "Uchi-mata", "Okuri-ashi-barai", "Uki-goshi", "O-soto-gari", "O-uchi-gari"],
     ne: ["Hon-gesa-gatame", "Kami-shiho-gatame", "Yoko-shiho-gatame", "Tate-shiho-gatame", "Ushiro-gesa-gatame", "Gyaku-juji-jime", "Hadaka-jime", "Kata-juji-jime", "Nami-juji-jime", "Okuri-eri-jime", "Ude-hishigi-juji-gatame", "Ude-hishigi-ude-gatame", "Ude-garami"],
     remarque: "Liste conforme à l'annexe 1 « Programme technique judo pour l'UV2 du 1er au 3e dan » (document FFJudo vérifié ligne à ligne : 22 techniques de nage-waza et 13 de ne-waza)." },
   { cle: "2", nom: "2e dan",
-    planches: [["Nage-no-kata : les 5 séries", "img/planches/nage-no-kata.jpg"]],
     cond: ["Présentation aux épreuves : 15 ans révolus, dès l'homologation du 1er dan.", "Homologation du grade : à partir de 17 ans révolus, après 1 an de ceinture noire 1er dan."],
     uv: [["UV1 — Kata", ["Présenter les 5 séries du nage-no-kata dans le rôle de tori.", "Équivalence : podiums des championnats de France de kata (à demander à l'examen)."]], ["UV2 — Technique", ["Une technique de nage-waza et une de ne-waza au choix du candidat (de 3 à 4 minutes).", "Puis 6 techniques de nage-waza et 3 techniques de ne-waza choisies par le jury dans l'annexe 1, différentes de celles choisies par le candidat (5 minutes maximum).", "Nage-waza en contexte dynamique, ne-waza en situation d'étude."]], ["UV3 — Efficacité", ["1re option : 100 points en relation grade-championnat ou shiai / test d'efficacité, ou 5 victoires consécutives par ippon ou waza-ari totalisant au moins 44 points en une seule compétition.", "2e option : 20 points (dispense à partir de 40 ans) et uchi-komi de 1 min 30 sur 2 techniques différentes, nage-komi en déplacement et 2 exercices d'application de 2 min."]], ["UV4 — Engagement", ["Une demi-journée de stage ou de mise en situation comme commissaire sportif ou arbitre (mêmes équivalences que pour le 1er dan)."]]],
     nage: ["Hane-goshi", "Sode-tsurikomi-goshi", "Tsuri-goshi", "Kuchiki-taoshi", "Tsubame-gaeshi", "Eri-seoi-nage", "Te-guruma", "Morote-gari", "O-guruma", "Ashi-guruma", "Ko-soto-gake", "O-soto-otoshi", "Ko-uchi-makikomi", "Ura-nage", "Tani-otoshi", "Yoko-guruma", "Yoko-gake", "Yoko-tomoe-nage", "Uki-waza"],
@@ -173,19 +171,6 @@ function afficher() {
     corps.appendChild(el("p", "", k.deplacements));
     corps.appendChild(el("p", "", k.ceremonial));
     corps.appendChild(el("p", "note-source", k.note));
-    d.appendChild(corps); c.appendChild(d);
-  }
-  if (g.planches) {
-    const d = el("details", "accordeon"); d.open = true;
-    d.appendChild(el("summary", "", "🖼️ Planches FFJudo"));
-    const corps = el("div");
-    g.planches.forEach(function (pl) {
-      const a = el("a", "planche"); a.href = pl[1]; a.target = "_blank"; a.rel = "noopener";
-      const im = document.createElement("img"); im.src = pl[1]; im.alt = pl[0]; im.loading = "lazy";
-      a.appendChild(im); a.appendChild(el("span", "", pl[0] + " (toucher pour agrandir)"));
-      corps.appendChild(a);
-    });
-    corps.appendChild(el("p", "note-source", "Planches pédagogiques de la Fédération Française de Judo (FFJDA)."));
     d.appendChild(corps); c.appendChild(d);
   }
   if (g.nage.length || g.ne.length) {
