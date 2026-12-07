@@ -1407,3 +1407,10 @@ body.page-infos h1 { justify-content: center; }
 .controle li.manque { color: var(--rouge); font-weight: 600; }
 .controle li.plus-tard { color: var(--muet); }
 #valider:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ----- Ceintures dessinées (à la place des ronds de couleur) ----- */
+.ceinture-dessin { display: inline-flex; align-items: center; justify-content: center; }
+.ceinture-dessin svg { width: 56px; height: 27px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .35)); }
+.ceinture-dessin.petite svg { width: 44px; height: 21px; }
+.ceinture-ligne .ceinture-dessin svg { width: 92px; height: 44px; }
+.ceintures-choix .ceinture-dessin svg { width: 46px; height: 22px; }

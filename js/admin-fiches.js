@@ -317,7 +317,7 @@ function afficherTableau() {
     const etapes = etapesDossier(f), n = etapes.filter(function (e) { return e.ok; }).length;
     const c = creer("article", "sv-carte" + (f.validee ? " complete" : n === 4 ? " prete" : ""));
     const tete = creer("div", "sv-tete");
-    const pastille = creer("span", "pastille"); colorer(pastille, f.ceinture); tete.appendChild(pastille);
+    const pastille = creer("span", "ceinture-dessin petite"); dessinerCeinture(pastille, f.ceinture); tete.appendChild(pastille);
     const qui = creer("div", "sv-qui");
     qui.appendChild(creer("strong", "", f.prenom + " " + f.nom));
     qui.appendChild(creer("span", "petit", calculerCategorie(f.naissance) + (f.ceintureAVerifier ? " · ⚠ ceinture à renseigner" : "")));

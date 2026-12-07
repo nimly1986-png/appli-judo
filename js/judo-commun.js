@@ -169,6 +169,25 @@ function colorer(element, nomCeinture) {
   }
 }
 
+// Dessin d'une ceinture de judo (nœud et deux pans) aux couleurs du grade.
+// Bicolore : une couleur à gauche, l'autre à droite. Liseret : bande jaune au milieu.
+let numeroCeinture = 0;
+function svgCeinture(nomCeinture) {
+  const c = trouverCeinture(nomCeinture), id = "grad-ceinture-" + (++numeroCeinture);
+  const c1 = c.couleurs[0], c2 = c.couleurs[1] || c1;
+  const degrade = c.liseret
+    ? '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset=".36" stop-color="' + c1 + '"/><stop offset=".36" stop-color="' + c2 + '"/><stop offset=".64" stop-color="' + c2 + '"/><stop offset=".64" stop-color="' + c1 + '"/></linearGradient>'
+    : '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="56" y2="0"><stop offset=".5" stop-color="' + c1 + '"/><stop offset=".5" stop-color="' + c2 + '"/></linearGradient>';
+  const t = ' fill="url(#' + id + ')" stroke="#7d7d88" stroke-width="1" stroke-linejoin="round"';
+  return '<svg class="dessin-ceinture" viewBox="0 0 56 27" role="img" aria-label="Ceinture ' + c.nom.toLowerCase() + '"><defs>' + degrade + '</defs>' +
+    '<rect x="1" y="3" width="54" height="7" rx="2"' + t + '/>' +
+    '<polygon points="24,10 19,25 25,25 28,11"' + t + '/>' +
+    '<polygon points="28,11 31,25 37,25 32,10"' + t + '/>' +
+    '<rect x="22" y="1" width="12" height="11" rx="2.5"' + t + '/></svg>';
+}
+// Place le dessin de ceinture dans un élément
+function dessinerCeinture(element, nomCeinture) { element.innerHTML = svgCeinture(nomCeinture); element.style.background = "none"; }
+
 // ----- Petits outils pour créer des éléments de page -----
 function creer(balise, classe, texte) {
   const element = document.createElement(balise);
@@ -215,8 +234,8 @@ function creerCarte(fiche) {
   carte.appendChild(puces);
 
   const ligneCeinture = creer("div", "ceinture-ligne");
-  const visuel = creer("span", "ceinture-visuel");
-  colorer(visuel, fiche.ceinture);
+  const visuel = creer("span", "ceinture-dessin");
+  dessinerCeinture(visuel, fiche.ceinture);
   ligneCeinture.appendChild(visuel);
   ligneCeinture.appendChild(creer("span", "", "Ceinture " + (fiche.ceinture || "blanche").toLowerCase()));
   carte.appendChild(ligneCeinture);

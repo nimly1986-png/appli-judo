@@ -239,11 +239,8 @@ function remplirChamps() {
   Object.keys(CHAMPS_TEXTE).forEach(function (id) { $(id).value = courant[CHAMPS_TEXTE[id]] || ""; });
   $("c2-nom").value = courant.contact2.nom || ""; $("c2-tel").value = courant.contact2.telephone || ""; $("c2-email").value = courant.contact2.email || "";
   $("cotisation").value = courant.cotisation === null ? "" : courant.cotisation;
-  const sc = $("ceinture"); sc.innerHTML = "";
-  ceintures.forEach(function (c) { const o = el("option", "", c.nom); o.value = c.nom; sc.appendChild(o); });
-  sc.value = courant.ceinture || "Blanche";
   $("dan").value = String(courant.dan || 1);
-  $("label-dan").hidden = sc.value !== "Noire";
+  dessinerChoixCeinture();
 }
 Object.keys(CHAMPS_TEXTE).forEach(function (id) {
   $(id).addEventListener("input", function () { courant[CHAMPS_TEXTE[id]] = this.value.trim(); if (id === "nom" || id === "prenom" || id === "naissance") { proposerCours(); } changer(); });
@@ -252,7 +249,23 @@ Object.keys(CHAMPS_TEXTE).forEach(function (id) {
   $(p[0]).addEventListener("input", function () { courant.contact2[p[1]] = this.value.trim(); changer(); });
 });
 $("cotisation").addEventListener("input", function () { courant.cotisation = this.value === "" ? null : Number(this.value); changer(); });
-$("ceinture").addEventListener("change", function () { courant.ceinture = this.value; $("label-dan").hidden = this.value !== "Noire"; courant.dan = this.value === "Noire" ? Number($("dan").value) : null; changer(); });
+// Ceinture : on touche le dessin de la ceinture
+function dessinerChoixCeinture() {
+  const zone = $("ceinture"), actuelle = courant.ceinture || "Blanche";
+  zone.innerHTML = "";
+  ceintures.forEach(function (c) {
+    const b = el("button", c.nom === actuelle ? "actif" : ""); b.type = "button";
+    b.setAttribute("role", "radio"); b.setAttribute("aria-checked", c.nom === actuelle ? "true" : "false");
+    const d = el("span", "ceinture-dessin"); dessinerCeinture(d, c.nom); b.appendChild(d);
+    b.appendChild(el("span", "", c.nom.replace("-", " / ").toLowerCase()));
+    b.addEventListener("click", function () {
+      courant.ceinture = c.nom; courant.dan = c.nom === "Noire" ? Number($("dan").value) : null;
+      dessinerChoixCeinture(); changer();
+    });
+    zone.appendChild(b);
+  });
+  $("label-dan").hidden = actuelle !== "Noire";
+}
 $("dan").addEventListener("change", function () { courant.dan = Number(this.value); changer(); });
 function proposerCours() { if (!courant.cours) { courant.cours = coursConseille(courant); if (courant.cotisation === null) { courant.cotisation = cotisationCalculee(courant); $("cotisation").value = courant.cotisation === null ? "" : courant.cotisation; } } }
 

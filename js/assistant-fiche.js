@@ -27,7 +27,7 @@
   ceintures.forEach(function (c) {
     const b = document.createElement("button");
     b.type = "button"; b.dataset.nom = c.nom; b.setAttribute("role", "radio");
-    const rond = document.createElement("i"); colorer(rond, c.nom);
+    const rond = document.createElement("span"); rond.className = "ceinture-dessin"; dessinerCeinture(rond, c.nom);
     b.appendChild(rond); b.appendChild(document.createElement("span")).textContent = c.nom.replace("-", " / ").toLowerCase();
     b.addEventListener("click", function () { menuCeinture.value = c.nom; menuCeinture.dispatchEvent(new Event("change", { bubbles: true })); majCeintures(); });
     rangee.appendChild(b);
