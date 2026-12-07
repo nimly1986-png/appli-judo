@@ -83,7 +83,7 @@
   "or": false
  }
 };
-  var ALIAS = {"quiz": "techniques", "technique": "techniques", "participations": "evenements", "photos": "evenements", "resultats": "evenements", "vente-calendriers": "evenements", "vente-chocolats": "evenements", "formation": "infos-pratiques", "infos": "infos-pratiques", "grades": "passage-grade", "bons-points": "code-moral", "agenda": "competitions", "reglements": "competitions", "admin-synthese": "admin-financier", "admin-resultats": "admin-sportif"};
+  var ALIAS = {"quiz": "techniques", "technique": "techniques", "participations": "evenements", "photos": "evenements", "resultats": "evenements", "vente-calendriers": "evenements", "vente-chocolats": "evenements", "formation": "infos-pratiques", "infos": "infos-pratiques", "grades": "passage-grade", "bons-points": "code-moral", "agenda": "competitions", "reglements": "competitions", "admin-synthese": "admin-financier", "admin-inscriptions": "admin-fiches", "admin-resultats": "admin-sportif"};
   var page = (location.pathname.split("/").pop() || "").replace(".html", "");
   var cle = ALIAS[page] || page;
   var cat = CATEGORIES[cle];

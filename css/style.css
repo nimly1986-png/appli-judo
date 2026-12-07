@@ -1366,3 +1366,44 @@ body.page-infos h1 { justify-content: center; }
 .encart ul { padding-left: 20px; margin: 6px 0; }
 .encart .bouton { margin-top: 6px; }
 .encart ul li { background: none !important; border: 0 !important; box-shadow: none !important; padding: 2px 0 !important; margin: 3px 0 !important; list-style: disc; display: list-item; }
+
+/* ===== Inscriptions (admin) ===== */
+.actions-inscr { display: grid; gap: 8px; margin: 0 0 10px; }
+.actions-inscr .bouton { margin: 0; text-align: center; cursor: pointer; }
+.compteurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin: 12px 0; }
+.compteur { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--trait); background: var(--surface); color: var(--texte); font: inherit; text-align: left; cursor: pointer; }
+.compteur strong { font-size: 22px; line-height: 1.1; }
+.compteur span { font-size: 13px; color: var(--muet); }
+.compteur.actif { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.liste-inscr { display: grid; gap: 8px; margin: 10px 0 16px; }
+.ligne-inscr { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--trait); border-left: 4px solid var(--muet); background: var(--surface); color: var(--texte); font: inherit; text-align: left; cursor: pointer; }
+.ligne-inscr.statut-incomplet { border-left-color: var(--orange); }
+.ligne-inscr.statut-pret { border-left-color: var(--vert); }
+.ligne-inscr.statut-licence { border-left-color: var(--bleu); }
+.ligne-inscr.statut-termine { border-left-color: var(--or, var(--jaune)); }
+.ligne-nom { display: flex; flex-direction: column; min-width: 0; }
+.ligne-nom strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ligne-nom small { color: var(--muet); font-size: 13px; }
+.ligne-puces { display: flex; gap: 3px; flex-shrink: 0; }
+.puce-etat { font-size: 15px; opacity: .25; filter: grayscale(1); }
+.puce-etat.ok { opacity: 1; filter: none; }
+.entete-dossier { margin: 12px 0 6px; }
+.entete-dossier .nom-dossier { font-size: 22px; font-weight: 700; margin: 0; }
+.entete-dossier .petit { margin: 2px 0; }
+.alerte-douce { font-size: 14px; color: var(--orange); margin: 6px 0; }
+.etapes { display: flex; list-style: none; padding: 0; margin: 10px 0 4px; gap: 6px; counter-reset: etape; }
+.etapes li { flex: 1; font-size: 12px; text-align: center; padding: 6px 4px; border-radius: 6px; border: 1px solid var(--trait); color: var(--muet); }
+.etapes li.encours { border-color: var(--accent); color: var(--texte); }
+.etapes li.fait { background: var(--vert); border-color: var(--vert); color: #fff; }
+.etapes li.fait::before { content: "✓ "; }
+.choix { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+.choix .chip { white-space: normal; text-align: left; }
+.cotisation-ligne label { display: block; }
+.cotisation-ligne input { display: block; margin-top: 4px; max-width: 160px; font-size: 20px; font-weight: 700; }
+.champ-date { display: block; margin: 0 0 10px; }
+.controle { list-style: none; padding: 0; margin: 6px 0 12px; }
+.controle li { padding: 5px 0; border-bottom: 1px solid var(--trait); font-size: 15px; }
+.controle li.ok { color: var(--vert); }
+.controle li.manque { color: var(--rouge); font-weight: 600; }
+.controle li.plus-tard { color: var(--muet); }
+#valider:disabled { opacity: .45; cursor: not-allowed; }

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Inscriptions</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+  <script src="js/admin-garde.js"></script>
+  <script src="js/categorie.js"></script>
+</head>
+<body class="page-inscriptions" style="--accent: var(--violet)">
+  <nav class="barre"><div class="barre-contenu"><a class="barre-accueil" href="admin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Espace admin</a></div></nav>
+  <h1>Inscriptions 2026-2027</h1>
+
+  <!-- ===== Vue liste ===== -->
+  <section id="vue-liste">
+    <p class="avertissement">Les dossiers restent sur cet appareil : le tableur est lu dans le navigateur, rien n'est envoyé en ligne.</p>
+
+    <div class="actions-inscr">
+      <label class="bouton" for="import-xlsx">📥 Importer le tableur (.xlsx)</label>
+      <input id="import-xlsx" type="file" accept=".xlsx" hidden>
+      <button id="nouveau" class="bouton secondaire" type="button">➕ Nouvelle inscription</button>
+    </div>
+    <p id="import-resultat" class="resume" hidden></p>
+
+    <div id="compteurs" class="compteurs"></div>
+
+    <div class="formulaire">
+      <input id="rech" type="search" placeholder="Rechercher un nom ou un prénom" autocomplete="off">
+      <label>Cours <select id="f-cours"></select></label>
+    </div>
+    <div id="liste" class="liste-inscr"></div>
+    <p id="vide" class="resume" hidden>Aucun dossier. Importez le tableur des adhérents ou créez une inscription.</p>
+
+    <button id="export" class="bouton secondaire" type="button">⬇ Exporter pour Excel (CSV)</button>
+    <a class="bouton secondaire" href="admin.html">⬅ Espace administrateur</a>
+  </section>
+
+  <!-- ===== Vue dossier d'un judoka ===== -->
+  <section id="vue-dossier" hidden>
+    <button id="retour" class="bouton secondaire" type="button">⬅ Liste des inscriptions</button>
+    <div id="entete-dossier" class="entete-dossier"></div>
+    <ol id="etapes" class="etapes"></ol>
+
+    <h2 class="titre-groupe">Cours</h2>
+    <div class="choix" data-champ="cours" data-unique></div>
+
+    <h2 class="titre-groupe">Cotisation</h2>
+    <div class="cotisation-ligne">
+      <label>Montant (€) <input id="cotisation" type="number" min="0" step="1" inputmode="numeric"></label>
+      <p id="cotisation-aide" class="petit"></p>
+    </div>
+    <div class="choix" data-champ="reductions"></div>
+
+    <h2 class="titre-groupe">Règlement</h2>
+    <div class="choix" data-champ="paiement"></div>
+    <div class="choix" data-champ="aides"></div>
+
+    <h2 class="titre-groupe">Santé</h2>
+    <div class="choix" data-champ="sante" data-unique></div>
+    <label class="champ-date">Date du document <input id="sante-date" type="date"></label>
+
+    <h2 class="titre-groupe">Ceinture et licence</h2>
+    <div class="formulaire">
+      <label>Ceinture actuelle <select id="ceinture"></select></label>
+      <label id="label-dan" hidden>Dan <select id="dan"><option value="1">1er dan</option><option value="2">2e dan</option><option value="3">3e dan</option><option value="4">4e dan</option><option value="5">5e dan</option></select></label>
+      <label>N° de licence <input id="licence" inputmode="numeric" autocomplete="off" placeholder="Après saisie sur l'extranet"></label>
+    </div>
+    <div class="choix" data-champ="licenceSaisie"></div>
+
+    <details class="repli" id="bloc-identite">
+      <summary>👤 Identité et contacts</summary>
+      <div class="formulaire">
+        <input id="prenom" placeholder="Prénom" autocomplete="off">
+        <input id="nom" placeholder="Nom" autocomplete="off">
+        <label>Date de naissance <input id="naissance" type="date"></label>
+        <div class="choix" data-champ="sexe" data-unique></div>
+        <label>Représentant légal <input id="representant" autocomplete="off" placeholder="Nom et prénom"></label>
+        <label>Adresse <input id="adresse" autocomplete="off"></label>
+        <label>Ville <input id="ville" autocomplete="off"></label>
+        <label>Téléphone <input id="telephone" type="tel" inputmode="tel" autocomplete="off"></label>
+        <label>E-mail <input id="email" type="email" inputmode="email" autocomplete="off"></label>
+        <label>Autre personne à prévenir <input id="c2-nom" autocomplete="off" placeholder="Nom et prénom"></label>
+        <input id="c2-tel" type="tel" inputmode="tel" autocomplete="off" placeholder="Son téléphone">
+        <input id="c2-email" type="email" inputmode="email" autocomplete="off" placeholder="Son e-mail">
+        <label>Commentaires <textarea id="commentaires" rows="2" placeholder="Réductions, remarques (aucune information médicale)"></textarea></label>
+      </div>
+    </details>
+
+    <h2 class="titre-groupe">Validation</h2>
+    <ul id="controle" class="controle"></ul>
+    <button id="valider" class="bouton" type="button">✅ Valider et créer la fiche judoka</button>
+    <p id="valider-info" class="petit"></p>
+    <button id="supprimer" class="bouton secondaire" type="button">🗑 Supprimer ce dossier</button>
+  </section>
+
+  <script src="js/judo-commun.js"></script>
+  <script src="donnees/cours-data.js"></script>
+  <script src="js/lecture-xlsx.js"></script>
+  <script src="js/admin-inscriptions.js"></script>
+</body>
+</html>
