@@ -1110,9 +1110,6 @@ body.accueil .tuile .detail { display: block; margin-top: 3px; font-size: 12.5px
 
 /* Katame-no-kata */
 .accordeon h3 { margin: 16px 0 4px; font-size: 16px; }
-.accordeon ul.preambule { font-size: 14px; color: var(--muet); margin: 2px 0 8px; }
-.accordeon ol.liste-kata { padding-left: 22px; margin: 6px 0 10px; }
-.accordeon ol.liste-kata li { margin: 5px 0; }
 body.accueil .tuile { flex: 0 0 calc((100% - 16px) / 2); }
 
 /* =====================================================================

@@ -6,27 +6,6 @@
 // =====================================================================
 const SOURCE_GRADES = "Source : textes officiels FFJDA 2026-2027 (édition de septembre 2026), règlement des grades : conditions de présentation et d'homologation, contenu des examens judo du 1er au 7e dan. Les listes de techniques du 1er au 3e dan sont celles de l'annexe 1 « Programme technique judo pour l'UV2 du 1er au 3e dan » (copie du document FFJudo fournie par le président du club). Résumé fait par Claude, non relu par la commission des grades.";
 
-// Katame-no-kata (UV1 du 3e dan) : recopié depuis la planche pédagogique de la FFJudo « Katame no kata »
-// (Franck Filaine, tori, 4e dan, et Sébastien Bonin, uke, 3e dan). Seuls les noms, sens et préambules y figurent :
-// la planche ne donne pas de barème de notation.
-const KATAME_NO_KATA = {
-  intro: "Formes des contrôles créées en 1907, dans leur forme actuelle, par Jigoro Kano. Suite logique de la projection, le katame-no-kata apprend les techniques de contrôle, d'étranglement et de luxation et fait mieux comprendre la logique du combat au sol. Il demande un dynamisme d'exécution qui répond aux actions et réactions des deux partenaires. Avec le nage-no-kata, il forme le randori-no-kata.",
-  deplacements: "Pour l'ensemble des techniques, tori avance de deux pas, genou gauche au sol. À la fin des techniques, tori reprend sa place initiale sans prendre appui sur uke.",
-  ceremonial: "Cérémonial : salut d'ouverture au début, salut final à la fin.",
-  series: [
-    { nom: "Osae-komi-waza", sens: "techniques de contrôle",
-      preambule: ["Tori effectue les deux familles de contrôle : les kesa et shiho gatame.", "Il démontre des contrôles sincères.", "Par ses tentatives de dégagement, uke montre une logique de défense enchaînée dans trois directions différentes.", "À la troisième tentative, uke abandonne."],
-      techniques: [["Kuzure-kesa-gatame", "variante du contrôle latéro-costal"], ["Kata-gatame", "contrôle latéro-costal par le bras et la tête"], ["Kami-shiho-gatame", "contrôle arrière sternal par la ceinture"], ["Yoko-shiho-gatame", "contrôle latéro-sternal"], ["Kuzure-kami-shiho-gatame", "variante du contrôle arrière sternal par la ceinture"]] },
-    { nom: "Shime-waza", sens: "techniques d'étranglement",
-      preambule: ["Uke reprend la position allongée.", "Tori effectue dans cette série cinq étranglements, de face et par l'arrière.", "Il cherche l'efficacité sans provoquer d'action traumatisante pour uke.", "Uke tente une défense, puis abandonne en frappant sur tori."],
-      techniques: [["Kata-juji-jime", "étranglement croisé mixte facial"], ["Hadaka-jime", "étranglement arrière par l'avant-bras"], ["Okuri-eri-jime", "étranglement arrière avec les revers"], ["Kata-ha-jime", "étranglement à l'aide d'un revers et du contrôle d'un bras"], ["Gyaku-juji-jime", "étranglement croisé facial, mains en supination"]] },
-    { nom: "Kansetsu-waza", sens: "techniques de luxation",
-      preambule: ["Uke reprend la position allongée.", "Tori effectue dans cette série quatre clés de bras (bras tendus et bras fléchi) et une clé de jambe.", "Il cherche l'efficacité sans provoquer d'action traumatisante pour uke.", "Uke tente une défense, puis abandonne en frappant sur tori."],
-      techniques: [["Ude-garami", "clé en torsion, bras fléchi"], ["Ude-hishigi-juji-gatame", "clé en hyperextension par le pubis"], ["Ude-hishigi-ude-gatame", "luxation en hyperextension par les mains"], ["Ude-hishigi-hiza-gatame", "luxation du bras par le genou"], ["Ashi-garami", "clé de la hanche avec la jambe"]] }
-  ],
-  note: "Noms et sens recopiés de la planche FFJudo « Katame no kata » : la planche écrit « Kusure gesa gatame » pour la première technique, que j'ai remplacé par l'orthographe usuelle kuzure-kesa-gatame. À valider avec ton professeur ou la commission des grades."
-};
-
 const GRADES = [
   { cle: "1", nom: "1er dan",
     cond: ["Présentation aux épreuves : être né en 2012 ou avant, dès l'homologation de la ceinture marron.", "Homologation du grade : à partir de 15 ans révolus, après 1 an de ceinture marron.", "Justifier d'au moins 2 licences FFJDA (ou d'une fédération affiliée à la FIJ ou à la fédération internationale de jujitsu) à la date de la première épreuve."],
@@ -45,7 +24,6 @@ const GRADES = [
     uv: [["UV1 — Kata", ["Présenter le katame-no-kata dans le rôle de tori.", "Équivalence : podiums des championnats de France de kata (à demander à l'examen)."]], ["UV2 — Technique", ["3 techniques de nage-waza au choix du candidat (3 minutes minimum, dans des directions différentes et en contexte dynamique) et 2 techniques de ne-waza au choix (3 minutes minimum, à partir de situations de combat). Durée totale : 8 minutes maximum.", "Puis 5 techniques de l'annexe 1 choisies par le jury : 3 en nage-waza et 2 en ne-waza (5 minutes maximum)."]], ["UV3 — Efficacité", ["1re option : 100 points en relation grade-championnat ou shiai / test d'efficacité, ou 5 victoires consécutives par ippon ou waza-ari totalisant au moins 44 points en une seule compétition.", "2e option : 20 points (dispense à partir de 40 ans), uchi-komi de 1 min maximum sur 3 techniques différentes, nage-komi de 1 min maximum sur 2 techniques différentes et 2 exercices d'application de 2 min maximum."]], ["UV4 — Engagement", ["Une journée de stage ou de mise en situation comme commissaire sportif ou arbitre (mêmes équivalences que pour le 1er dan). Une UV4 acquise pour le 3e dan est équivalente dans les autres disciplines."]]],
     nage: ["Utsuri-goshi", "Ushiro-goshi", "Uchi-mata-sukashi", "Sukui-nage", "Yama-arashi", "Seoi-otoshi", "Sumi-otoshi", "Kibisu-gaeshi", "O-soto-gaeshi", "Yoko-otoshi", "Tawara-gaeshi", "Harai-tsurikomi-ashi", "O-soto-guruma", "Yoko-wakare", "Soto-makikomi", "Harai-makikomi", "Daki-wakare"],
     ne: ["Makura-gesa-gatame", "Kata-gatame", "Ashi-gatame-jime", "Morote-jime", "Tsukkomi-jime", "Ryo-te-jime", "Ude-hishigi-ashi-gatame", "Ude-hishigi-sankaku-gatame", "Ude-hishigi-hara-gatame"],
-    kata: KATAME_NO_KATA,
     remarque: "Liste conforme à l'annexe 1 « Programme technique judo pour l'UV2 du 1er au 3e dan » (document FFJudo vérifié ligne à ligne)." },
   { cle: "4", nom: "4e dan",
     cond: ["Présentation aux épreuves : 20 ans révolus, dès l'homologation du 3e dan.", "Homologation du grade : à partir de 24 ans révolus, après 2 ans de ceinture noire 3e dan."],
@@ -151,28 +129,6 @@ function afficher() {
     u[1].forEach(function (l) { ul.appendChild(el("li", "", l)); });
     corps.appendChild(ul); d.appendChild(corps); c.appendChild(d);
   });
-  if (g.kata) {
-    const k = g.kata;
-    const d = el("details", "accordeon kata"); d.open = true;
-    d.appendChild(el("summary", "", "📜 Katame-no-kata : les 15 techniques (UV1)"));
-    const corps = el("div");
-    corps.appendChild(el("p", "", k.intro));
-    k.series.forEach(function (sr, i) {
-      corps.appendChild(el("h3", "", (i + 1) + ". " + sr.nom + " : " + sr.sens));
-      const pre = el("ul", "preambule");
-      sr.preambule.forEach(function (l) { pre.appendChild(el("li", "", l)); });
-      corps.appendChild(pre);
-      const ol = el("ol", "liste-kata");
-      sr.techniques.forEach(function (t) {
-        const li = el("li"); li.appendChild(el("strong", "", t[0])); li.appendChild(document.createTextNode(" : " + t[1])); ol.appendChild(li);
-      });
-      corps.appendChild(ol);
-    });
-    corps.appendChild(el("p", "", k.deplacements));
-    corps.appendChild(el("p", "", k.ceremonial));
-    corps.appendChild(el("p", "note-source", k.note));
-    d.appendChild(corps); c.appendChild(d);
-  }
   if (g.nage.length || g.ne.length) {
     const d = el("details", "accordeon"); d.open = true;
     d.appendChild(el("summary", "", "Techniques du programme"));
