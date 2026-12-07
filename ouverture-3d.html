@@ -25,6 +25,12 @@
             opacity: 0; transition: opacity 0.8s; }
   .invite.visible { opacity: 0.9; animation: pulse 2.2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: 0.45; } }
+  /* Tatami zen : fond papier, vignette chaude, invitation à l'encre */
+  @font-face { font-family: "Inter"; src: url("polices/inter-semigras.woff") format("woff"); font-weight: 600; }
+  html.zen, html.zen body { background: #f4efe6; }
+  html.zen .vignette { background: radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(90, 70, 40, 0.18) 100%); }
+  html.zen .invite { font: 600 15px "Inter", system-ui, sans-serif; color: #1c1c1c; text-shadow: none; letter-spacing: 0.02em; }
+  html.zen .invite::before, html.zen .invite::after { content: ""; display: inline-block; vertical-align: middle; width: 28px; height: 1px; margin: 0 10px; background: #c8102e; }
 </style>
 </head>
 <body>
@@ -88,7 +94,7 @@ in vec2 aPos; void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
 
 <script id="fs-bg" type="x-shader/x-fragment">#version 300 es
 precision highp float;
-uniform vec2 uRes; uniform vec3 uCam; uniform mat3 uBasis; uniform float uTan, uTime, uIntro, uSunElev, uSunX, uFloorY, uLogoY;
+uniform vec2 uRes; uniform vec3 uCam; uniform mat3 uBasis; uniform float uTan, uTime, uIntro, uSunElev, uSunX, uFloorY, uLogoY, uZen;
 out vec4 o;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -110,10 +116,62 @@ vec3 tatami(vec2 q, float dist) {
   return col;
 }
 
+// ---- Thème « Tatami zen » : papier washi, montagnes au lavis d'encre, soleil vermillon ----
+vec3 sceneZen(vec3 d, float I) {
+  vec3 papier = vec3(0.957, 0.937, 0.902);
+  vec3 aube = vec3(0.80, 0.77, 0.72);                       // papier encore dans l'ombre au début
+  vec3 ciel = mix(aube, papier, I);
+  vec3 hor = mix(vec3(0.84, 0.80, 0.74), vec3(0.985, 0.955, 0.91), I);
+  float h = clamp(d.y, 0.0, 1.0);
+  vec3 col = mix(hor, ciel, smoothstep(0.0, 0.35, h));
+  // soleil vermillon, bord légèrement irrégulier comme un coup de pinceau
+  vec3 sd = normalize(vec3(uSunX, uSunElev, -1.0));
+  float sdot = max(dot(d, sd), 0.0);
+  float bord = 0.9986 - 0.00025 * noise(vec2(atan(d.x - sd.x, d.y - sd.y) * 3.0, 1.0));
+  float soleil = smoothstep(bord, bord + 0.00015, sdot);
+  vec3 vermillon = vec3(0.784, 0.063, 0.18);
+  col = mix(col, mix(col, vermillon, 0.88), soleil * smoothstep(0.1, 0.9, I));
+  col = mix(col, vec3(0.96, 0.85, 0.80), pow(sdot, 30.0) * 0.25 * I * (1.0 - soleil));
+  // montagnes en lavis : plus lointaines = plus pâles
+  float az = atan(d.x, -d.z);
+  float el = d.y / max(length(d.xz), 0.001);
+  for (int i = 0; i < 3; i++) {
+    float fi = float(i);
+    float shift = uCam.x * (0.010 + 0.016 * fi);
+    float ridge = 0.115 - fi * 0.034 + (0.075 - fi * 0.012) * fbm(vec2((az + shift) * (3.0 + fi * 2.4) + fi * 7.0, fi * 3.0));
+    float m = smoothstep(ridge + 0.003, ridge - 0.003, el);
+    vec3 encre = mix(vec3(0.74, 0.71, 0.67), vec3(0.30, 0.29, 0.28), fi / 2.0);
+    encre = mix(encre, hor, smoothstep(ridge, 0.0, el) * 0.75);   // le lavis se dilue vers le bas (brume)
+    encre *= 0.96 + 0.08 * fbm(vec2(az * 20.0, el * 40.0) + fi);
+    col = mix(col, mix(aube * 0.8, encre, 0.35 + 0.65 * I), m);
+  }
+  // sol : tatami paille, bordures d'encre, brume de papier
+  if (d.y < -0.0005) {
+    float t = (uFloorY - uCam.y) / d.y;
+    vec3 hit = uCam + d * t;
+    vec2 m2 = hit.xz / vec2(0.9, 1.8);
+    if (mod(floor(m2.x), 2.0) > 0.5) m2.y += 0.5;
+    vec2 id = floor(m2), f = fract(m2);
+    vec3 fl = vec3(0.83, 0.78, 0.60) * (0.94 + 0.08 * hash(id));
+    float fibre = 0.5 + 0.5 * sin(hit.x * 240.0 + noise(hit.xz * 6.0) * 6.0);
+    fl *= mix(1.0, 0.93 + 0.07 * fibre, exp(-t * 0.06));
+    float heri = smoothstep(0.045, 0.03, f.x) + smoothstep(0.955, 0.97, f.x);
+    fl = mix(fl, vec3(0.17, 0.16, 0.15), clamp(heri, 0.0, 1.0) * 0.85);
+    fl *= mix(0.72, 1.0, I);
+    vec2 e = hit.xz * vec2(1.0, 1.25);
+    fl *= 1.0 - smoothstep(2.3, 0.3, length(e)) * 0.25;
+    col = mix(fl, hor, clamp(1.0 - exp(-t * 0.07), 0.0, 1.0));
+  }
+  // grain du papier
+  col *= 0.975 + 0.035 * noise(gl_FragCoord.xy * 0.7);
+  return col;
+}
+
 void main() {
   vec2 p = (gl_FragCoord.xy * 2.0 - uRes) / uRes.y;
   vec3 d = normalize(uBasis * vec3(p * uTan, 1.0));
   float I = uIntro;
+  if (uZen > 0.5) { o = vec4(sceneZen(d, I), 1.0); return; }
   vec3 top = mix(vec3(0.015, 0.02, 0.07), vec3(0.10, 0.20, 0.46), I);
   vec3 mid = mix(vec3(0.05, 0.05, 0.13), vec3(0.92, 0.50, 0.46), I);
   vec3 hor = mix(vec3(0.07, 0.06, 0.12), vec3(1.0, 0.80, 0.58), I);
@@ -197,14 +255,14 @@ void main() {
 
 <script id="fs-fx" type="x-shader/x-fragment">#version 300 es
 precision highp float;
-uniform vec2 uRes; uniform float uRing, uFlash, uWhite; out vec4 o;
+uniform vec2 uRes; uniform float uRing, uFlash, uWhite; uniform vec3 uFlashCol; out vec4 o;
 void main() {
   vec2 p = (gl_FragCoord.xy * 2.0 - uRes) / uRes.y;
   float r = length(p - vec2(0.0, 0.0));
   float rr = uRing * 1.9;
   float ring = smoothstep(0.07, 0.0, abs(r - rr)) * (1.0 - clamp(uRing, 0.0, 1.0)) * step(0.0, uRing);
   float a = clamp(ring * 0.85 + uFlash * 0.55 + uWhite, 0.0, 1.0);
-  o = vec4(1.0, 0.97, 0.92, a);
+  o = vec4(uFlashCol, a);
 }
 </script>
 
@@ -216,6 +274,9 @@ void main() {
   var params = new URLSearchParams(location.search);
   var figer = params.get("t");                       // ?t=3 : image figée (tests)
   var calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Thème : Tatami zen par défaut, nuit (marine) si l'appareil a choisi le mode lune
+  var ZEN = 1; try { if (localStorage.getItem("theme") === "dark") { ZEN = 0; } } catch (e) {}
+  if (ZEN) { document.documentElement.classList.add("zen"); document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f4efe6"); }
   var canvas = document.getElementById("c");
   var gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
   if (!gl) { location.replace(SIMPLE); return; }
@@ -354,8 +415,9 @@ void main() {
     gl.uniformMatrix3fv(b.u.uBasis, false, new Float32Array([V.s[0], V.s[1], V.s[2], V.v[0], V.v[1], V.v[2], V.f[0], V.f[1], V.f[2]]));
     gl.uniform1f(b.u.uTan, TANH); gl.uniform1f(b.u.uTime, T);
     var intro = smooth(0.0, 2.8, T); gl.uniform1f(b.u.uIntro, intro);
-    gl.uniform1f(b.u.uSunElev, -0.04 + 0.24 * easeOut(clamp(T / 3.4, 0, 1))); gl.uniform1f(b.u.uSunX, 0.13);
-    gl.uniform1f(b.u.uFloorY, FLOOR); gl.uniform1f(b.u.uLogoY, bob);
+    gl.uniform1f(b.u.uSunElev, ZEN ? -0.05 + 0.20 * easeOut(clamp(T / 3.4, 0, 1)) : -0.04 + 0.24 * easeOut(clamp(T / 3.4, 0, 1)));
+    gl.uniform1f(b.u.uSunX, ZEN ? -0.07 : 0.13);
+    gl.uniform1f(b.u.uFloorY, FLOOR); gl.uniform1f(b.u.uLogoY, bob); gl.uniform1f(b.u.uZen, ZEN);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
     // 2. logo
@@ -402,6 +464,7 @@ void main() {
     var fx = P.fx; gl.useProgram(fx.p);
     gl.bindBuffer(gl.ARRAY_BUFFER, quad); loc = gl.getAttribLocation(fx.p, "aPos"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     gl.uniform2f(fx.u.uRes, W, H);
+    if (ZEN) { gl.uniform3f(fx.u.uFlashCol, 0.957, 0.937, 0.902); } else { gl.uniform3f(fx.u.uFlashCol, 1.0, 0.97, 0.92); }
     gl.uniform1f(fx.u.uRing, T > 1.6 ? (T - 1.6) / 1.0 : -1);
     gl.uniform1f(fx.u.uFlash, T > 1.6 ? Math.exp(-(T - 1.6) * 9) : 0);
     gl.uniform1f(fx.u.uWhite, blanc);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#bfe3ff">
+<meta name="theme-color" content="#f4efe6">
 <title>JCO Chandieu</title>
 <style>
   /* =================================================================
@@ -17,7 +17,7 @@
   html, body { height: 100%; margin: 0; }
   body {
     overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent;
-    background: linear-gradient(to bottom, #9fd2ff, #e6f3ff 55%, #fff1d9);
+    background: linear-gradient(to bottom, #ece5d8, #f4efe6 55%, #f8f1e4);   /* papier washi (Tatami zen) */
     touch-action: none;
   }
   .stage { position: fixed; inset: 0; perspective: 900px; perspective-origin: 50% 42%; display: grid; place-items: center; }
@@ -27,9 +27,9 @@
     position: absolute; left: -60%; right: -60%; bottom: -6%; height: 52%;
     transform-origin: 50% 100%; transform: rotateX(68deg);
     background:
-      linear-gradient(90deg, rgba(60, 80, 30, 0.35) 0 2px, transparent 2px) 0 0 / 14% 100%,
-      linear-gradient(0deg, rgba(60, 80, 30, 0.35) 0 2px, transparent 2px) 0 0 / 100% 22%,
-      #cddc9d;
+      linear-gradient(90deg, rgba(28, 28, 28, 0.55) 0 2px, transparent 2px) 0 0 / 14% 100%,
+      linear-gradient(0deg, rgba(28, 28, 28, 0.35) 0 2px, transparent 2px) 0 0 / 100% 22%,
+      #d4c79c;
     -webkit-mask-image: linear-gradient(to top, #000 55%, transparent);
             mask-image: linear-gradient(to top, #000 55%, transparent);
     animation: sol-arrive 1.4s ease-out both;
@@ -63,8 +63,8 @@
   .e3 { left: 70%; top: 72%; width: 5%; height: 5%; animation-delay: 3.2s; }
 
   .invite { position: fixed; bottom: calc(18px + env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center; z-index: 5;
-            font: 700 16px "Trebuchet MS", system-ui, sans-serif; color: #16284a; opacity: 0; animation: apparait 0.6s 3s both; }
-  .voile { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 9; transition: opacity 0.45s ease-in; }
+            font: 700 16px "Trebuchet MS", system-ui, sans-serif; color: #1c1c1c; opacity: 0; animation: apparait 0.6s 3s both; }
+  .voile { position: fixed; inset: 0; background: #f4efe6; opacity: 0; pointer-events: none; z-index: 9; transition: opacity 0.45s ease-in; }
   .entre .voile { opacity: 1; }
 
   @keyframes assemble { from { opacity: 0; transform: translateZ(-900px) rotateY(70deg) scale(0.4); }
