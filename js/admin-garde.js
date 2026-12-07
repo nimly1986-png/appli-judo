@@ -20,7 +20,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     var existant = null; try { existant = localStorage.getItem("adminPin"); } catch (e) {}
     var d = document.createElement("div"); d.id = "garde-admin"; d.className = "garde-admin";
-    d.innerHTML = '<img src="logo-club.png" alt="JCO Chandieu"><h1>Espace réservé</h1>' +
+    d.innerHTML = '<img src="img/logo-club.png" alt="JCO Chandieu"><h1>Espace réservé</h1>' +
       '<p>' + (existant ? "Entrez votre code pour accéder à l'espace du club." : "Première ouverture sur cet appareil : choisissez un code d'accès (4 caractères minimum).") + '</p>' +
       '<input id="garde-code" type="password" autocomplete="off" inputmode="text" placeholder="Code">' +
       '<p id="garde-msg" class="garde-msg" role="alert"></p>' +

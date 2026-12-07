@@ -46,29 +46,14 @@
   --sur-bouton: #0d1226;
   --voile: rgba(13, 8, 4, 0.45);
   --noire: #c9d0ee;
-  --fond: #0d1226;
-  --fond-2: #131a36;
-  --surface: #182042;
-  --surface-2: #1f2850;
-  --trait: rgba(160, 176, 230, 0.2);
-  --texte: #eef1fb;
-  --muet: #a3aed0;
   --soleil: #ff4d4d;
   --sur-accent: #0d1226;
   --barre: rgba(13, 18, 38, 0.8);
-  --halo-1: rgba(255, 77, 77, 0.22);
-  --halo-2: rgba(77, 155, 255, 0.14);
-  --tissage: rgba(255, 255, 255, 0.015);
   --ombre: rgba(0, 0, 0, 0.5);
   --calque: rgba(13, 18, 38, 0.55);
-  --jaune: #ffd23f;
-  --orange: #ff9a3d;
-  --vert: #3ddc84;
-  --bleu: #4d9bff;
   --rouge: #ff5a5f;
   --marron: #d08a5c;
   --blanc: #f4f6ff;
-  --violet: #a78bfa;
 }
 
 * { box-sizing: border-box; }
@@ -95,11 +80,10 @@ body {
   background-image: repeating-linear-gradient(0deg, var(--tissage) 0 1px, transparent 1px 7px),
                     repeating-linear-gradient(90deg, var(--tissage) 0 1px, transparent 1px 7px);
 }
-body.accueil { padding-top: calc(28px + env(safe-area-inset-top)); }
 
 h1, h2, h3 { font-family: var(--police-titre); letter-spacing: 0.01em; }
-h1 { font-size: 30px; line-height: 1.1; margin: 4px 0 16px; font-weight: 700; }
-h2 { font-size: 21px; color: var(--accent); margin: 28px 0 10px; font-weight: 700; }
+h1 { line-height: 1.1; }
+h2 { color: var(--accent); margin: 28px 0 10px; font-weight: 700; }
 h3 { margin: 0 0 6px; font-size: 18px; }
 p { margin: 0 0 10px; }
 a { color: var(--accent); }
@@ -162,17 +146,15 @@ a { color: var(--accent); }
 }
 .bouton:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ombre); }
 button.bouton { border: none; cursor: pointer; width: 100%; font-family: inherit; }
-.bouton.secondaire { --ombre: var(--trait); background: var(--surface); color: var(--accent); border: 2px solid var(--trait); }
+.bouton.secondaire { --ombre: var(--trait); }
 .bouton.danger { --ombre: #9d151a; background: var(--rouge); color: #fff; }
 
 /* ---------- Listes ---------- */
 ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 li {
   padding: 12px 16px;
-  background: var(--surface);
   border: 1px solid var(--trait);
   border-left: 4px solid var(--accent);
-  border-radius: 12px;
 }
 
 /* ---------- Formulaires ---------- */
@@ -206,11 +188,10 @@ td select,
 .message-vide { padding: 18px; text-align: center; color: var(--muet); background: var(--fond-2); border: 1px dashed var(--trait); border-radius: 14px; }
 .resume { margin: 4px 0 8px; font-weight: 700; color: var(--accent); }
 .petit { font-size: 13px; color: var(--muet); }
-.ligne-date { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
 
-.options { display: grid; gap: 8px; margin-bottom: 14px; font-size: 15px; }
+.options { display: grid; gap: 8px; font-size: 15px; }
 .options input, .case input, .ligne-case input { width: 20px; height: 20px; vertical-align: middle; accent-color: var(--vert); }
-.ligne-case { flex-direction: row !important; align-items: center; gap: 8px; font-weight: 400 !important; }
+.ligne-case { flex-direction: row !important; align-items: center; font-weight: 400 !important; }
 .cases-categories { display: flex; flex-wrap: wrap; gap: 8px 14px; font-weight: 400; }
 .cases-categories label { flex-direction: row !important; align-items: center; font-weight: 400 !important; }
 
@@ -234,12 +215,11 @@ td button, .bouton-annuler {
 /* =====================================================================
    ACCUEIL : sept tuiles, chacune avec sa ceinture, son icône et sa forme
    ===================================================================== */
-.entete-accueil { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
-.entete-accueil img { width: 72px; height: 72px; flex: none; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35)); }
-.entete-accueil h1 { margin: 0; font-size: 34px; }
-.entete-accueil p { margin: 2px 0 0; color: var(--muet); }
+.entete-accueil { align-items: center; gap: 14px; }
+.entete-accueil img { flex: none; }
+.entete-accueil h1 { margin: 0; }
 
-.tuiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.tuiles { grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 560px) { .tuiles { grid-template-columns: repeat(3, 1fr); } }
 
 .tuile {
@@ -261,13 +241,10 @@ td button, .bouton-annuler {
 .tuile:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--ombre); }
 .tuile .icone {
   display: grid; place-items: center;
-  width: 64px; height: 64px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.26);
 }
-.tuile .icone svg { width: 36px; height: 36px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.tuile .libelle { display: flex; flex-direction: column; align-items: center; font-size: 17px; font-weight: 800; }
-.tuile .detail { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; opacity: 0.92; line-height: 1.25; }
+.tuile .icone svg { stroke: #fff; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tuile .libelle { display: flex; flex-direction: column; align-items: center; }
+.tuile .detail { margin-top: 2px; font-size: 11.5px; font-weight: 600; opacity: 0.92; line-height: 1.25; }
 @media (prefers-reduced-motion: reduce) { .tuile { animation: none; } }
 
 .pied { margin-top: 30px; text-align: center; font-size: 13px; }
@@ -310,7 +287,7 @@ td button, .bouton-annuler {
 }
 .carte-photo img { width: 100%; height: 100%; object-fit: cover; }
 .carte-nom { position: relative; margin: 6px 0 10px; font-size: 26px; }
-.puces { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
+.puces { margin-bottom: 14px; }
 .puce { padding: 5px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--trait); color: var(--texte); font-weight: 600; font-size: 14.5px; }
 .ceinture-ligne { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; }
 .ceinture-visuel { width: 130px; height: 18px; border: 2px solid #0a0d1c; border-radius: 4px; }
@@ -332,19 +309,16 @@ td button, .bouton-annuler {
   border-radius: 12px;
 }
 .carte-prochaine small { color: var(--orange); font-weight: 800; font-size: 12px; }
-.apercu-photo-saisie { display: flex; align-items: center; gap: 12px; }
-.apercu-photo-saisie .carte-photo { position: static; margin: 0; flex: none; }
 
 /* =====================================================================
    COMPÉTITIONS, AGENDA, RÉSULTATS
    ===================================================================== */
-li.competition { display: flex; gap: 14px; border-left-color: var(--orange); }
+li.competition { display: flex; gap: 14px; }
 li.competition.fait { border-left-color: var(--vert); background: rgba(61, 220, 132, 0.08); }
 .date-badge {
   flex: none; width: 58px; height: 64px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  border-radius: 12px;
-  background: var(--orange); color: var(--sur-accent); line-height: 1.05;
+  border-radius: 12px; line-height: 1.05;
 }
 .date-badge strong { font-size: 26px; font-family: var(--police-titre); }
 .date-badge span { font-size: 13px; text-transform: lowercase; font-weight: 700; }
@@ -352,10 +326,10 @@ li.competition.fait { border-left-color: var(--vert); background: rgba(61, 220, 
 .competition-corps h3 { font-size: 17px; }
 .competition-corps p { margin: 2px 0; font-size: 15px; }
 .competition-corps .petit { font-size: 13px; color: var(--muet); }
-.compte { display: inline-block; padding: 2px 10px; border-radius: 999px; background: rgba(77, 155, 255, 0.16); color: var(--bleu); font-weight: 700; }
+.compte { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 700; }
 .compte.urgent { background: rgba(255, 90, 95, 0.18); color: var(--rouge); }
 .checklist { margin-top: 8px; display: grid; gap: 4px; }
-.case { font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.case { font-size: 15px; }
 .statut { font-weight: 700; font-size: 14px; }
 .statut.ok { color: var(--vert); }
 .statut.attente { color: var(--jaune); }
@@ -480,7 +454,7 @@ li.competition.passee .compte { background: rgba(163, 174, 208, 0.15); color: va
 }
 .bouton-theme svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .bouton-theme:active { transform: scale(0.94); }
-body.accueil { padding-top: calc(56px + env(safe-area-inset-top)); }
+
 :root:not([data-theme="dark"]) .dessin-valeur { filter: brightness(0.82); }
 @media print { .bouton-theme, .barre { display: none !important; } }
 
@@ -488,19 +462,17 @@ body.accueil { padding-top: calc(56px + env(safe-area-inset-top)); }
 .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
 .chip {
-  flex: none; padding: 8px 16px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+  flex: none; padding: 8px 16px; font-family: inherit; font-size: 15px; cursor: pointer;
   color: var(--texte); background: var(--surface);
-  border: 1.5px solid var(--c, var(--trait)); border-radius: 999px;
+  border: 1.5px solid var(--c, var(--trait));
 }
-.chip { border-width: 2.5px; }
-.chip.actif { background: var(--c); color: #fff; }
-.case { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-weight: 600; }
+
+.case { margin-top: 8px; }
 .catalogue { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 8px 0 18px; }
 .carte-technique {
   display: flex; flex-direction: column; gap: 2px; padding: 12px; text-decoration: none; color: var(--texte);
-  background: color-mix(in srgb, var(--c, var(--accent)) 14%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--c, var(--accent)) 45%, transparent);
-  border-left: 8px solid var(--c, var(--accent)); border-radius: 12px;
+  border-left: 8px solid var(--c, var(--accent));
 }
 .carte-technique:nth-child(even) { border-radius: 12px; }
 .carte-technique strong { font-family: var(--police-titre); font-size: 17px; line-height: 1.15; color: var(--texte); }
@@ -521,7 +493,7 @@ body.accueil { padding-top: calc(56px + env(safe-area-inset-top)); }
 .points-cles dt { margin-top: 12px; font-family: var(--police-titre); font-weight: 700; color: var(--accent); font-size: 15px; }
 .points-cles dd { margin: 2px 0 0; line-height: 1.45; }
 .note-source { margin: 14px 0; font-size: 13px; color: var(--muet); line-height: 1.4; }
-.accordeon { margin: 10px 0; background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; }
+.accordeon { margin: 10px 0; border: 1px solid var(--trait); }
 .accordeon summary { padding: 14px 16px; font-family: var(--police-titre); font-size: 19px; font-weight: 700; cursor: pointer; }
 .accordeon > div { padding: 0 16px 14px; }
 .accordeon ul { padding-left: 20px; margin: 6px 0; }
@@ -535,7 +507,7 @@ body.accueil { padding-top: calc(56px + env(safe-area-inset-top)); }
 .puces { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
 
 /* ---------- Tableau des techniques, coloré par ceinture ---------- */
-.tableau-tech { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+.tableau-tech { border-collapse: separate; border-spacing: 0 6px; }
 .tableau-tech th { width: 34%; padding: 8px 10px; text-align: left; vertical-align: top; font-family: var(--police-titre); font-size: 14px; color: var(--texte); background: none; border: 0; text-transform: none; }
 .tableau-tech th small { display: block; margin-top: 2px; font-family: var(--police); font-weight: 500; font-size: 12px; color: var(--muet); }
 .tableau-tech td { padding: 4px 0; text-align: left; background: none; border: 0; }
@@ -552,8 +524,8 @@ a.tech-puce { text-decoration: underline; text-underline-offset: 3px; }
 .tableau-tech { background: none; }
 .mots { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
 @media (min-width: 520px) { .mots { grid-template-columns: repeat(2, 1fr); } }
-.mot { display: flex; flex-direction: column; padding: 10px 14px; background: var(--surface); border: 1px solid var(--trait); border-left: 4px solid var(--accent); border-radius: 12px; }
-.mot strong { font-family: var(--police-titre); font-size: 19px; color: var(--accent); }
+.mot { display: flex; flex-direction: column; padding: 10px 14px; border: 1px solid var(--trait); border-left: 4px solid var(--accent); border-radius: 12px; }
+.mot strong { font-family: var(--police-titre); font-size: 19px; }
 .mot span { font-weight: 600; }
 .mot small { margin-top: 2px; color: var(--muet); font-size: 13.5px; line-height: 1.35; }
 input[type="search"] { width: 100%; padding: 12px; font-size: 16px; font-family: inherit; color: var(--texte); background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; }
@@ -561,21 +533,18 @@ input[type="search"] { width: 100%; padding: 12px; font-size: 16px; font-family:
 .liens-images a { padding: 8px 14px; font-weight: 700; font-size: 14.5px; text-decoration: none; color: var(--texte); background: var(--surface); border: 1px solid var(--accent); border-radius: 12px; }
 
 .chip.lex.actif { color: var(--sur-accent); }
-.cat-titre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 18px 0 8px; padding-left: 12px; border-left: 6px solid var(--c); color: var(--texte); }
-.cat-titre small { font-family: var(--police); font-size: 13px; font-weight: 700; color: var(--c); }
+.cat-titre { flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: var(--texte); }
+.cat-titre small { font-family: var(--police); font-size: 13px; }
 .mots .mot { border-left-color: var(--c); background: color-mix(in srgb, var(--c) 8%, var(--surface)); }
 .mots .mot strong { color: var(--c); }
 
 /* ---------- Accueil : fond de dojo ---------- */
 body.accueil::before {
   content: ""; position: fixed; inset: 0; z-index: -2;
-  background: var(--fond-img, url("img/jardin.svg")) center / cover no-repeat;
 }
 body.accueil::after {
   content: ""; position: fixed; inset: 0; z-index: -1;
-  background: var(--voile);
 }
-body.accueil .entete-accueil h1 { color: #fff; }
 
 /* ---------- Fil d'info défilant ---------- */
 .fil {
@@ -607,7 +576,7 @@ body.accueil .entete-accueil h1 { color: #fff; }
 .info-carte small { display: block; margin-top: 4px; color: var(--muet); font-size: 13px; }
 .info-carte .quoi { font-weight: 700; color: var(--c); font-size: 13.5px; }
 body.accueil .entete-accueil p { color: #fff; opacity: 0.92; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
-body.accueil .entete-accueil h1 { text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+
 body.accueil .pied a { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
 
 /* Thème sombre : tuiles plus profondes pour garder le texte blanc lisible */
@@ -617,17 +586,12 @@ body.accueil .pied a { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
 }
 :root[data-theme="dark"] .bouton:not(.secondaire):not(.danger) { background: color-mix(in srgb, var(--accent) 55%, black); color: #fff; --ombre: color-mix(in srgb, var(--accent) 30%, black); }
 
-.btn-fond { display: inline-block; margin: 0 0 10px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 999px; cursor: pointer; }
+.btn-fond { margin: 0 0 10px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 999px; cursor: pointer; }
 
 /* Passage de grade : ceinture noire, tuile noir et or pour la distinguer des autres */
 .tuile.tuile-grade, :root[data-theme="dark"] .tuile.tuile-grade {
   --ombre: #0d0d12;
-  background: linear-gradient(160deg, #3a3a46, #1d1d24);
-  border: 2px solid #d4a84a;
 }
-.tuile-grade .icone { background: rgba(212, 168, 74, 0.2); }
-.tuile-grade .icone svg { stroke: #e9c46a; }
-.tuile-grade .libelle { color: #f4dfa4; }
 
 /* ----- Vue calendrier mensuel (page Compétitions) ----- */
 .mois-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0; }
@@ -651,30 +615,15 @@ body.accueil .pied a { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
 
 /* ----- Planning des cours : tableau jours / horaires / catégories ----- */
 .tableau-cours td, .tableau-cours th { text-align: left; vertical-align: top; padding: 10px 8px; }
-.tableau-cours td:first-child, .tableau-cours td:nth-child(2) { white-space: nowrap; font-weight: 600; }
-.tableau-cours .pastille-cat { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; font-size: 13px; border: 1.5px solid var(--trait); border-radius: 999px; }
-.tableau-cours .pastille-cat.moi { background: var(--accent); color: #1a1208; border-color: var(--accent); font-weight: 700; }
+.tableau-cours td:first-child, .tableau-cours td:nth-child(2) { white-space: nowrap; }
+
 .tableau-cours small { display: block; font-size: 12px; opacity: .8; }
-.tableau-cours tr.pour-moi td { background: color-mix(in srgb, var(--accent) 22%, transparent); }
-.tableau-cours tr.pas-pour-moi td { opacity: .5; }
 
 /* ----- Cours : tableau avec les jours en colonnes ----- */
-.tableau-grille td.heure { white-space: nowrap; font-weight: 700; }
-.tableau-grille td.cellule { padding: 6px; }
-.tableau-grille .cours-bloc { padding: 6px; border-radius: 10px; }
-.tableau-grille .cours-bloc strong { display: block; margin-bottom: 4px; }
-.tableau-grille .cours-bloc.pour-moi { background: color-mix(in srgb, var(--accent) 24%, transparent); }
-.tableau-grille .cours-bloc.pas-pour-moi { opacity: .45; }
-.tableau-grille td:first-child, .tableau-grille td:nth-child(2) { font-weight: inherit; }
-.tableau-grille td.heure { font-weight: 700; }
-.legende-cours { margin-top: 10px; }
-.tableau-grille td { white-space: normal; }
-.tableau-grille td.heure { white-space: nowrap; }
-.tableau-grille .pastille-cat { font-size: 12px; padding: 1px 6px; margin: 0 3px 3px 0; }
-.tableau-cours.tableau-grille td.cellule { white-space: normal; padding: 6px; }
+
 /* équipement : cases à cocher et boutons des demandes */
 .options input[type="radio"], .options input[type="checkbox"] { width: auto; flex: none; margin-right: 8px; }
-.options label { display: flex; align-items: center; font-weight: 500; }
+
 .demande { display: grid; gap: 6px; padding: 12px; margin: 8px 0; border: 1.5px solid var(--trait); border-radius: 12px; background: var(--surface); }
 .demande .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .demande .bouton-annuler { margin: 0; padding: 6px 14px; border-radius: 999px; }
@@ -687,9 +636,6 @@ body.accueil .pied a { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
 .tableau-tarifs td:last-child { white-space: nowrap; font-weight: 700; }
 .tableau-tarifs td:nth-child(3) { white-space: nowrap; }
 .tableau-tarifs td:nth-child(2) { white-space: normal; font-weight: 500; }
-.tableau-kimonos { font-size: 13px; }
-.tableau-kimonos th, .tableau-kimonos td { padding: 8px 5px; }
-.tableau-kimonos td:nth-child(3), .tableau-kimonos td:last-child { white-space: nowrap; }
 
 /* ----- Calendrier de la semaine (page Cours) ----- */
 .semaine { border: 1px solid var(--trait); border-radius: 14px; background: var(--surface); overflow: hidden; }
@@ -704,9 +650,8 @@ body.accueil .pied a { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
 .semaine-cours { position: absolute; left: 2px; right: 2px; padding: 3px 2px; border-radius: 8px; color: #fff; overflow: hidden; text-align: center; line-height: 1.2; box-shadow: 0 1px 0 rgba(0,0,0,.25); }
 .semaine-cours strong { display: block; font-size: 11px; }
 .semaine-cours small { display: block; font-size: 10px; opacity: .95; }
-.legende-ligne { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; }
-.legende-ligne p { margin: 2px 0; }
-.legende-point { flex: none; width: 14px; height: 14px; margin-top: 3px; border-radius: 50%; }
+
+.legende-point { flex: none; border-radius: 50%; }
 /* tarifs des cours : 2 colonnes (cours + prix), le premier texte peut passer à la ligne */
 .tableau-cours.tableau-tarifs:not(.tableau-kimonos) td:first-child { white-space: normal; }
 .tableau-cours.tableau-tarifs:not(.tableau-kimonos) td:last-child { white-space: nowrap; text-align: right; }
@@ -723,24 +668,22 @@ body.accueil .pied a { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
 .formulaire .prix-kimonos label.choix-kimono b { flex: none; }
 
 /* synthèse administrateur */
-.tableau-synthese td:last-child, .tableau-synthese th:last-child { text-align: right; white-space: nowrap; }
+
 .tableau-synthese th { font-weight: 700; }
 .tableau-synthese tr.positif td, .tableau-synthese tr.positif th { color: #15803d; font-weight: 800; }
 .tableau-synthese tr.negatif td, .tableau-synthese tr.negatif th { color: #b91c1c; font-weight: 800; }
-.reduction { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; font-weight: 700; }
-.reduction input { width: 6em; }
+
 .tableau-cours.tableau-synthese { font-size: 13px; }
 .tableau-cours.tableau-synthese th, .tableau-cours.tableau-synthese td { padding: 8px 5px; white-space: normal; }
 .tableau-cours.tableau-synthese td:first-child, .tableau-cours.tableau-synthese td:nth-child(2) { white-space: normal; font-weight: 600; }
 .tableau-cours.tableau-synthese th:last-child, .tableau-cours.tableau-synthese td:last-child { white-space: nowrap; text-align: right; }
 
 /* ----- cours : titres de parties, réduction famille, documents ----- */
-.titre-partie { margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 3px solid var(--accent); }
+
 .reduction-famille { display: flex; gap: 14px; align-items: center; margin: 16px 0; padding: 14px 16px; border-radius: 16px; border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 20%, transparent); box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 55%, black); }
 .reduction-famille .reduction-icone { font-size: 34px; line-height: 1; flex: none; }
 .reduction-famille strong { display: block; font-size: 19px; font-weight: 800; }
 .reduction-famille p { margin: 4px 0 0; font-size: 15px; }
-.lien-document { text-align: left; }
 
 /* ----- favoris : petit kimono ----- */
 li.competition { position: relative; }
@@ -756,10 +699,6 @@ li.competition { position: relative; }
 li.competition .competition-corps { padding-right: 40px; }
 #inscription h3 { margin: 18px 0 8px; } #inscription .bouton { margin-bottom: 8px; }
 
-.liens-infos { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-.liens-infos p { margin: 0; }
-.lien-info { display: block; padding: 8px 10px; border-radius: 10px; background: rgba(120,120,120,.12); color: inherit; font-size: .85rem; text-decoration: none; }
-
 /* Quiz */
 .quiz { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
 .quiz h2 { margin: 4px 0 8px; font-size: 1.1rem; }
@@ -770,7 +709,7 @@ li.competition .competition-corps { padding-right: 40px; }
 .quiz-retour { display: flex; flex-direction: column; gap: 10px; }
 .quiz-score { font-size: 1.6rem; font-weight: 700; }
 .fiches-ffjudo { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
-.programme details { border: 2px solid var(--accent); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+.programme details { border: 2px solid var(--accent); padding: 10px 12px; margin: 8px 0; }
 .programme summary { font-weight: 700; cursor: pointer; }
 .programme p { margin: 8px 0 0; font-size: .9rem; }
 
@@ -783,16 +722,15 @@ li.competition .competition-corps { padding-right: 40px; }
 .ligne-doc:active { background: var(--calque); }
 
 /* ----- Admin : dossier d'inscription, règlement, relance ----- */
-.bloc-dossier { border: 1px solid var(--trait); border-radius: 14px; padding: 10px 14px 14px; margin: 14px 0; background: var(--surface); }
+.bloc-dossier { border-radius: 14px; background: var(--surface); }
 .bloc-dossier legend { padding: 0 8px; font-weight: 700; }
-.bloc-dossier .case { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.bloc-dossier .case { margin: 8px 0; }
 .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin-top: 6px; }
 .ligne-cheque { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; align-items: end; padding: 10px 0; border-top: 1px dashed var(--trait); }
 .ligne-cheque strong { grid-column: 1 / -1; }
 .alerte-reglement { margin: 12px 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--orange); background: color-mix(in srgb, var(--orange) 12%, transparent); }
 .actions-relance { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.ligne-alerte { display: block; width: 100%; margin: 6px 0 0; padding: 9px 12px; text-align: left; font: inherit; font-size: 14px; color: var(--texte); background: var(--surface); border: 1px solid var(--trait); border-radius: 10px; cursor: pointer; }
-.ligne-alerte.urgent { border-color: var(--rouge); font-weight: 700; }
+
 .badge { display: inline-block; margin: 1px 3px 1px 0; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
 .badge.ok { color: var(--vert); background: color-mix(in srgb, var(--vert) 14%, transparent); }
 .badge.alerte { color: var(--rouge); background: color-mix(in srgb, var(--rouge) 14%, transparent); }
@@ -801,10 +739,10 @@ li.competition .competition-corps { padding-right: 40px; }
    BOUTONS RONDS : version 2 (médaillons en relief, teintes profondes, icônes fines).
    Pour revenir aux anciennes tuiles carrées : supprimer tout ce bloc, jusqu'à la fin du fichier.
    ===================================================================== */
-.entete-accueil .devise { margin: 4px 0 0; font-size: 15px; font-style: italic; letter-spacing: 0.04em; }
+.entete-accueil .devise { margin: 4px 0 0; }
 
 .tuiles { --cols: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 12px; padding: 6px 0 4px; }
-body.accueil .tuiles { --cols: 3; }
+
 @media (min-width: 560px) { .tuiles, body.accueil .tuiles { --cols: 4; } }
 .tuile { flex: 0 0 calc((100% - 12px * (var(--cols) - 1)) / var(--cols)); }
 
@@ -844,18 +782,13 @@ body.accueil .tuiles { --cols: 3; }
 .tuile .icone svg { width: 38px; height: 38px; stroke-width: 1.6; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); }
 .tuile .libelle { color: var(--texte); font-size: 13.5px; font-weight: 700; }
 .tuile .detail { display: none; }
-body.accueil .tuile .libelle { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); }
 
 /* Passage de grade : noir et or */
-.tuile.tuile-grade, :root[data-theme="dark"] .tuile.tuile-grade { background: none; border: 0; box-shadow: none; }
+
 .tuile.tuile-grade .icone, :root[data-theme="dark"] .tuile.tuile-grade .icone {
-  background: radial-gradient(circle at 32% 24%, #4a4a58 0%, transparent 46%), radial-gradient(circle at 50% 60%, #26262f 0%, #0d0d12 100%);
   border: 0;
 }
 .tuile.tuile-grade .icone::before { border-color: rgba(233, 196, 106, 0.75); }
-.tuile-grade .icone svg { stroke: #e9c46a; }
-body:not(.accueil) .tuile.tuile-grade .libelle, .tuile-grade .libelle { color: var(--texte); }
-body.accueil .tuile-grade .libelle { color: #fff; }
 
 /* =====================================================================
    HARMONISATION : les pages de catégorie reprennent le style des boutons ronds
@@ -891,11 +824,10 @@ body { --base: color-mix(in srgb, var(--accent) var(--mix-part), var(--mix-fonce
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 .bouton:active { transform: scale(0.98); box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.35), inset 0 -1px 1px rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.3); }
-.bouton.secondaire, :root[data-theme="dark"] .bouton.secondaire {
-  background: var(--surface); color: var(--texte); text-shadow: none; border: 1px solid var(--trait);
+.bouton.secondaire, :root[data-theme="dark"] .bouton.secondaire { text-shadow: none;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 6px 10px -8px rgba(0, 0, 0, 0.45);
 }
-:root[data-theme="dark"] .bouton.secondaire { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 10px -8px rgba(0, 0, 0, 0.8); }
+
 .bouton.secondaire:active { box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.18); }
 .bouton.danger { --base: var(--rouge); --clair: color-mix(in srgb, var(--rouge) 55%, white); --sombre: color-mix(in srgb, var(--rouge) 60%, black); }
 
@@ -916,7 +848,7 @@ body { --base: color-mix(in srgb, var(--accent) var(--mix-part), var(--mix-fonce
 .bouton-valider.valide { color: #fff; border-color: transparent; background: linear-gradient(180deg, color-mix(in srgb, var(--vert) 70%, #161c38), color-mix(in srgb, var(--vert) 70%, black)); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4); }
 .bloc-dossier { min-width: 0; box-sizing: border-box; }
 .bloc-dossier input { min-width: 0; width: 100%; box-sizing: border-box; }
-.bloc-dossier input[type="checkbox"] { width: auto; }
+
 .ligne-cheque > *, .ligne-paiement > * { min-width: 0; }
 .ligne-cheque .bouton-valider { grid-column: 1 / -1; }
 
@@ -924,15 +856,15 @@ body { --base: color-mix(in srgb, var(--accent) var(--mix-part), var(--mix-fonce
 .bienvenue { margin: 0 0 18px; padding: 16px 18px; border-radius: 16px; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); }
 .bienvenue p { margin: 0; }
 .bienvenue-titre { font-family: var(--police-titre); font-size: 22px; font-weight: 700; line-height: 1.2; color: var(--texte); }
-.bienvenue-judokas { margin-top: 4px; font-size: 14px; color: var(--muet); }
-.bienvenue-mot { margin-top: 10px; font-style: italic; }
+.bienvenue-judokas { font-size: 14px; color: var(--muet); }
+.bienvenue-mot { font-style: italic; }
 
 /* ----- Compétitions : une couleur par type (la même que le point du calendrier et le menu) ----- */
 li.competition, li.competition.fait { border-left-color: var(--serie, var(--orange)); }
 li.competition .date-badge { background: var(--serie, var(--orange)); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
 li.competition.passee { border-left-color: #6c7798; }
 li.competition.passee .date-badge { background: #6c7798; }
-.etiquette-serie { display: inline-block; margin: 2px 0 4px; padding: 1px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--serie); background: color-mix(in srgb, var(--serie) 16%, transparent); border: 1px solid color-mix(in srgb, var(--serie) 45%, transparent); }
+.etiquette-serie { margin: 2px 0 4px; padding: 1px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--serie); background: color-mix(in srgb, var(--serie) 16%, transparent); border: 1px solid color-mix(in srgb, var(--serie) 45%, transparent); }
 li.competition.passee .etiquette-serie { color: var(--muet); background: transparent; border-color: var(--trait); }
 
 /* ----- Pages de vente (événements) ----- */
@@ -945,29 +877,27 @@ li.competition.passee .etiquette-serie { color: var(--muet); background: transpa
 .alerte-fiche { margin: 8px 0; padding: 8px 12px; border-radius: 10px; font-weight: 700; color: var(--rouge); background: color-mix(in srgb, var(--rouge) 12%, transparent); border: 1px solid color-mix(in srgb, var(--rouge) 40%, transparent); }
 td .alerte-fiche { margin: 4px 0 0; padding: 2px 8px; font-size: 12px; display: inline-block; }
 .badge-complete { margin: 8px 0; padding: 8px 12px; border-radius: 10px; font-weight: 700; color: var(--vert); background: color-mix(in srgb, var(--vert) 14%, transparent); border: 1px solid color-mix(in srgb, var(--vert) 40%, transparent); }
-tr.groupe-titre td { padding: 10px 12px; font-weight: 800; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+
 .carte-grade { margin: 10px 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--trait); background: color-mix(in srgb, var(--surface) 92%, transparent); }
 .carte-grade p { margin: 3px 0; font-weight: 700; }
 .carte-grade p.petit { font-weight: 500; }
 #uv-liste .case { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
-.bloc-dossier select { width: 100%; min-width: 0; box-sizing: border-box; }
+.bloc-dossier select { min-width: 0; }
 
 /* ----- Suivi des fiches : une ligne par judoka ----- */
 #tableau td { vertical-align: top; padding: 8px 10px; }
 #tableau td.a-faire { min-width: 150px; }
-.case-rapide { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 14px; white-space: nowrap; }
-.case-rapide input { width: 20px; height: 20px; flex: none; }
+
 .bouton-mini { display: block; margin: 6px 0 2px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--trait); background: var(--surface); font-weight: 700; font-size: 13px; color: var(--texte); }
 .bouton-mini:disabled { opacity: 0.45; }
-tr.ligne-complete td { background: color-mix(in srgb, var(--vert) 6%, transparent); }
+
 #tableau, #tableau tbody { display: block; width: 100%; }
 #tableau tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--trait); }
 #tableau tr td { text-align: left; border: 0; min-width: 0; }
 #tableau tr td:nth-child(1) { grid-column: 1; grid-row: 1; }
 #tableau tr td:nth-child(3) { grid-column: 2; grid-row: 1; white-space: nowrap; }
 #tableau tr td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; padding-top: 0; }
-#tableau tr.groupe-titre { display: block; }
-#tableau tr.groupe-titre td { display: block; }
+
 #tableau tr:has(> td[colspan]) { display: block; }
 #tableau td .pastille { display: inline-block; vertical-align: middle; width: 34px; }
 #tableau td .badge { white-space: normal; }
@@ -1012,11 +942,11 @@ details.repli > summary::after, details.repli-sec > summary::after { content: "�
 details[open] > summary::after { transform: rotate(180deg); }
 details.repli > *:not(summary) { margin-left: 14px; margin-right: 14px; }
 details.repli[open] > :last-child { margin-bottom: 14px; }
-details.repli-sec { margin: 0 0 10px; border: 1px solid var(--trait); border-radius: 12px; background: color-mix(in srgb, var(--surface) 70%, transparent); }
-details.repli-sec > summary { padding: 12px 14px; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+details.repli-sec { margin: 0 0 10px; border-radius: 12px; }
+details.repli-sec > summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
 details.repli-sec > *:not(summary) { margin-left: 12px; margin-right: 12px; }
-details.repli-sec[open] { padding-bottom: 12px; }
-details.repli-sec .bloc-dossier { border: 0; padding: 0; margin: 8px 12px; }
+
+details.repli-sec .bloc-dossier { border: 0; padding: 0; }
 details.repli-sec .bloc-dossier legend { display: none; }
 .sv-menu { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; font-weight: 700; border-radius: 12px; }
 .sv-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 12px; }
@@ -1048,7 +978,7 @@ li.competition.pliable.ouvert h3::after { content: " ▴"; }
 .repli-filtre > summary { padding: 10px 0; font-weight: 700; cursor: pointer; color: var(--muet); }
 .repli-filtre[open] { padding-bottom: 12px; }
 .repli-filtre label { display: grid; gap: 4px; font-weight: 600; margin-top: 8px; }
-.vue-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 14px; background: var(--surface-2); margin: 10px 0; }
+
 .vue-bouton { padding: 10px; border: 0; border-radius: 10px; background: transparent; color: var(--texte); font: inherit; font-weight: 700; cursor: pointer; }
 .vue-bouton.actif { background: var(--accent); color: #fff; }
 li.titre-mois { list-style: none; margin: 14px 0 4px; font-weight: 800; text-transform: capitalize; color: var(--muet); }
@@ -1056,7 +986,7 @@ li.titre-mois { list-style: none; margin: 14px 0 4px; font-weight: 800; text-tra
 
 /* ===== Fiche judoka : assistant en étapes ===== */
 .etapes-barre { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 0 0 12px; padding: 0; list-style: none; }
-.etapes-barre li { text-align: center; padding: 6px 2px; border-radius: 10px; border-bottom: 4px solid var(--trait); cursor: pointer; display: grid; gap: 0; }
+.etapes-barre li { text-align: center; cursor: pointer; display: grid; gap: 0; }
 .etapes-barre b { font-size: 20px; }
 .etapes-barre small { font-size: 11px; color: var(--muet); line-height: 1.1; }
 .etapes-barre li.fait { border-bottom-color: var(--vert); }
@@ -1085,45 +1015,40 @@ li.titre-mois { list-style: none; margin: 14px 0 4px; font-weight: 800; text-tra
 .chemin span:nth-child(2) { border-color: var(--accent); }
 .chemin small { font-weight: 500; color: var(--muet); font-size: 12px; }
 details.repli ul { padding-left: 20px; }
-details.repli li { margin: 6px 0; }
-li.alerte-ligne { padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--orange) 16%, transparent); list-style: none; margin-left: -20px; }
+
 details.repli ul { list-style: disc; padding-left: 20px; }
 details.repli li { list-style: disc; border: 0; border-left: 0; background: transparent; box-shadow: none; padding: 0; border-radius: 0; margin: 8px 0; }
 li.alerte-ligne { list-style: none; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--orange) 16%, transparent); margin-left: -20px; }
 
 /* ===== Accueil épuré : 4 grandes catégories ===== */
-body.accueil .tuiles { --cols: 2; gap: 36px 16px; padding: 18px 8px 8px; }
+body.accueil .tuiles { --cols: 2; }
 @media (min-width: 560px) { body.accueil .tuiles { --cols: 2; max-width: 520px; margin: 0 auto; } }
-body.accueil .tuile .icone { width: min(100%, 132px); }
-body.accueil .tuile .icone svg { width: 58px; height: 58px; }
-body.accueil .tuile .libelle { font-size: 19px; font-weight: 800; }
-body.accueil .tuile .detail { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; opacity: 0.92; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); }
+
+body.accueil .tuile .detail { display: block; }
 
 /* ===== Pages d'entrée (Infos pratiques, Passage de grade) ===== */
-.titre-groupe { margin: 22px 0 8px; font-size: 18px; }
+
 .menu-liens { display: grid; gap: 10px; }
-.lien-carte { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--trait); border-left: 6px solid var(--c, var(--accent)); color: var(--texte); text-decoration: none; }
+.lien-carte { display: flex; align-items: center; gap: 14px; border: 1px solid var(--trait); border-left: 6px solid var(--c, var(--accent)); color: var(--texte); text-decoration: none; }
 .lien-carte:active { transform: scale(0.98); }
 .lien-carte .ico { font-size: 28px; line-height: 1; flex: none; }
 .lien-carte strong { display: block; font-size: 17px; }
-.lien-carte small { display: block; color: var(--muet); font-size: 13px; margin-top: 2px; }
+.lien-carte small { display: block; font-size: 13px; margin-top: 2px; }
 
 /* Katame-no-kata */
 .accordeon h3 { margin: 16px 0 4px; font-size: 16px; }
-body.accueil .tuile { flex: 0 0 calc((100% - 16px) / 2); }
 
 /* =====================================================================
    VERSION « ADULTE » (décembre 2026) : boutons sobres et plats, cartes fines,
    logo du club en filigrane sur toutes les pages (hors accueil, qui a son fond de dojo).
    Ce bloc est le DERNIER du fichier : il l'emporte sur les styles « ludiques » plus haut.
    ===================================================================== */
-:root { --rayon: 12px; --filigrane: 0.07; }
-:root[data-theme="dark"] { --filigrane: 0.10; }
+:root { --rayon: 12px; }
 
 body:not(.accueil)::before {
   content: ""; position: fixed; z-index: -1; pointer-events: none;
   left: 50%; top: 52%; width: min(92vw, 560px); aspect-ratio: 1; transform: translate(-50%, -50%);
-  background: url("logo-club.png") center / contain no-repeat;
+  background: url("../img/logo-club.png") center / contain no-repeat;
   opacity: var(--filigrane);
 }
 @media print { body::before { display: none !important; } }
@@ -1131,7 +1056,6 @@ body:not(.accueil)::before {
 /* titres : sobres, un filet de couleur de rubrique */
 h1 { font-size: 28px; font-weight: 700; padding-left: 12px; border-left: 4px solid var(--accent); margin: 4px 0 14px; }
 h2 { font-size: 19px; }
-.titre-groupe { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muet); margin: 26px 0 8px; }
 
 /* boutons : plats, teinte profonde, coins nets */
 .bouton, button.bouton {
@@ -1166,11 +1090,10 @@ input, select, textarea { border-radius: 10px; }
   color: var(--texte); background: color-mix(in srgb, var(--surface) 88%, transparent);
   border: 1px solid var(--trait); text-decoration: none; font-size: 14px; font-weight: 600;
 }
-.reseau svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.reseau svg { width: 20px; height: 20px; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .reseau-instagram svg { stroke: #d6249f; } .reseau-facebook svg { stroke: #1877f2; }
 .reseau-whatsapp svg { stroke: #1fa855; } .reseau-site svg { stroke: var(--rouge); }
-body.accueil .reseau { background: rgba(10, 14, 30, 0.62); color: #fff; border-color: rgba(255,255,255,.28); backdrop-filter: blur(6px); }
-body.accueil .reseau svg { stroke: #fff; }
+body.accueil .reseau { backdrop-filter: blur(6px); }
 
 /* page Compétitions allégée : seulement date, nom, lieu et décompte */
 body.page-competitions .competition .etiquette-serie,
@@ -1183,46 +1106,25 @@ body.page-competitions .resume { color: var(--muet); font-size: 14px; margin: 6p
    Verre dépoli, filets lumineux cyan/rouge, grille discrète, titres en capitales fines.
    Dernier bloc du fichier : il l'emporte sur les précédents. Le mode clair reste sobre.
    ===================================================================== */
-:root[data-theme="dark"] {
-  --fond: #070a16; --fond-2: #0c1124; --surface: #0f1530; --surface-2: #151c3d;
-  --trait: rgba(120, 190, 255, 0.20); --texte: #e8eeff; --muet: #8e9bc7;
-  --neon: #38e1ff; --neon-2: #ff4d6d;
-  --halo-1: rgba(56, 225, 255, 0.16); --halo-2: rgba(255, 77, 109, 0.14);
+:root[data-theme="dark"] { --neon-2: #ff4d6d;
   --tissage: rgba(120, 190, 255, 0.035);
-  --filigrane: 0.13;
   --jaune: #ffd84a; --orange: #ff9f45; --vert: #34e08f; --bleu: #4aa8ff; --violet: #b49cff;
 }
-:root[data-theme="dark"] body:not(.accueil) {
-  background-image:
-    linear-gradient(var(--tissage) 1px, transparent 1px),
-    linear-gradient(90deg, var(--tissage) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
+
 :root[data-theme="dark"] body:not(.accueil)::before { filter: drop-shadow(0 0 40px rgba(255, 60, 80, .35)); }
 
 /* titres */
 :root[data-theme="dark"] h1 {
-  border-left: 0; padding-left: 0; font-weight: 800; letter-spacing: 0.04em;
-  background: linear-gradient(90deg, #fff 30%, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  border-left: 0; padding-left: 0;
   padding-bottom: 8px; position: relative;
 }
 :root[data-theme="dark"] h1::after {
-  content: ""; position: absolute; left: 0; bottom: 0; width: 64px; height: 3px; border-radius: 3px;
-  background: var(--accent); box-shadow: 0 0 12px var(--accent);
+  content: ""; position: absolute; left: 0; bottom: 0; border-radius: 3px;
 }
-:root[data-theme="dark"] .titre-groupe { color: var(--neon); letter-spacing: 0.14em; font-size: 12px; }
+:root[data-theme="dark"] .titre-groupe { font-size: 12px; }
 
 /* verre dépoli + filet lumineux */
-:root[data-theme="dark"] .lien-carte,
-:root[data-theme="dark"] li,
-:root[data-theme="dark"] .carte-technique,
-:root[data-theme="dark"] details.accordeon,
-:root[data-theme="dark"] .programme details,
-:root[data-theme="dark"] .formulaire {
-  background: linear-gradient(145deg, rgba(24, 34, 74, .62), rgba(10, 15, 36, .62));
-  border: 1px solid var(--trait); backdrop-filter: blur(10px) saturate(1.3); -webkit-backdrop-filter: blur(10px) saturate(1.3);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06);
-}
+
 :root[data-theme="dark"] .lien-carte { border-left: 3px solid var(--c, var(--accent)); transition: transform .12s, box-shadow .2s; }
 :root[data-theme="dark"] .lien-carte:hover, :root[data-theme="dark"] .lien-carte:active {
   box-shadow: 0 0 0 1px var(--c, var(--accent)), 0 0 22px color-mix(in srgb, var(--c, var(--accent)) 45%, transparent);
@@ -1232,37 +1134,31 @@ body.page-competitions .resume { color: var(--muet); font-size: 14px; margin: 6p
 /* boutons : contour néon, remplissage translucide */
 :root[data-theme="dark"] .bouton, :root[data-theme="dark"] button.bouton {
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 38%, #0a0f24), color-mix(in srgb, var(--accent) 18%, #0a0f24));
-  color: #fff; border: 1px solid color-mix(in srgb, var(--accent) 80%, white 0%);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, .12);
-  text-transform: none; letter-spacing: 0.03em;
+  color: #fff;
+  text-transform: none;
 }
 :root[data-theme="dark"] .bouton:hover { box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 55%, transparent), inset 0 1px 0 rgba(255,255,255,.18); }
-:root[data-theme="dark"] .bouton.secondaire { background: rgba(15, 21, 48, .6); border: 1px solid var(--trait); box-shadow: none; color: var(--texte); }
+
 :root[data-theme="dark"] .bouton.secondaire:hover { border-color: var(--neon); box-shadow: 0 0 16px rgba(56, 225, 255, .3); }
 
 /* puces, menus, champs */
-:root[data-theme="dark"] .chip { background: rgba(15, 21, 48, .6); border-color: var(--trait); color: var(--texte); }
-:root[data-theme="dark"] .chip.actif { background: color-mix(in srgb, var(--c, var(--accent)) 70%, #0a0f24); color: #fff; box-shadow: 0 0 16px color-mix(in srgb, var(--c, var(--accent)) 55%, transparent); }
-:root[data-theme="dark"] select, :root[data-theme="dark"] input, :root[data-theme="dark"] textarea {
-  background: rgba(10, 15, 36, .75); color: var(--texte); border: 1px solid var(--trait);
+
+:root[data-theme="dark"] select, :root[data-theme="dark"] input, :root[data-theme="dark"] textarea { color: var(--texte); border: 1px solid var(--trait);
 }
 :root[data-theme="dark"] select:focus, :root[data-theme="dark"] input:focus { outline: none; border-color: var(--neon); box-shadow: 0 0 0 3px rgba(56, 225, 255, .22); }
 
 /* barre du haut */
-:root[data-theme="dark"] .barre { background: rgba(7, 10, 22, .72); backdrop-filter: blur(14px); border-bottom: 1px solid var(--trait); }
-:root[data-theme="dark"] .barre a { background: rgba(15, 21, 48, .7); color: var(--texte); }
+:root[data-theme="dark"] .barre { backdrop-filter: blur(14px); }
 
 /* compétitions : badge date lumineux */
-:root[data-theme="dark"] .date-badge { box-shadow: 0 0 18px color-mix(in srgb, var(--serie, var(--orange)) 55%, transparent); }
-:root[data-theme="dark"] .competition { border-left: 3px solid var(--serie, var(--orange)); }
 
 /* réseaux */
-:root[data-theme="dark"] .reseau { background: rgba(15, 21, 48, .7); border-color: var(--trait); }
+
 :root[data-theme="dark"] .reseau:hover { border-color: var(--neon); box-shadow: 0 0 16px rgba(56, 225, 255, .35); }
 
 /* accueil : tuiles-médaillons avec halo, voile plus sombre pour l'ambiance */
 :root[data-theme="dark"] body.accueil { --voile: rgba(5, 8, 20, 0.55); }
-:root[data-theme="dark"] body.accueil .tuile .icone { box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 0 30px color-mix(in srgb, var(--c) 70%, transparent), 0 10px 24px rgba(0,0,0,.55); }
+
 :root[data-theme="dark"] body.accueil .entete-accueil h1 { background: none; color: #fff; -webkit-text-fill-color: #fff; letter-spacing: .06em; }
 :root[data-theme="dark"] body.accueil .entete-accueil h1::after { display: none; }
 :root[data-theme="dark"] body.accueil .entete-accueil img { filter: drop-shadow(0 0 14px rgba(255, 60, 80, .7)); }
@@ -1270,7 +1166,7 @@ body.page-competitions .resume { color: var(--muet); font-size: 14px; margin: 6p
 
 /* ----- Logo du club en fond d'écran (plus présent) ----- */
 :root { --filigrane: 0.16; }
-:root[data-theme="dark"] { --filigrane: 0.22; }
+
 body:not(.accueil)::before { width: min(125vw, 720px); top: 50%; }
 
 /* ----- Garde de l'espace administrateur ----- */
@@ -1286,41 +1182,32 @@ body:not(.accueil)::before { width: min(125vw, 720px); top: 50%; }
    ===================================================================== */
 #ciel { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
 :root[data-theme="dark"] {
-  --fond: #02030a; --fond-2: #070a18; --surface: #0b1022; --surface-2: #121830;
-  --trait: rgba(255, 255, 255, 0.12); --muet: #8f99bd; --neon: #6ea8ff;
-  --halo-1: rgba(60, 90, 255, 0.10); --halo-2: rgba(150, 70, 255, 0.08); --filigrane: 0.10;
+  --halo-1: rgba(60, 90, 255, 0.10); --halo-2: rgba(150, 70, 255, 0.08);
 }
-:root[data-theme="dark"] html, :root[data-theme="dark"] { background: #02030a; }
-:root[data-theme="dark"] body:not(.accueil) { background-image: none; }
+
 :root[data-theme="dark"] body:not(.accueil)::before { filter: none; }
-:root[data-theme="dark"] h1 { background: none; -webkit-text-fill-color: #fff; color: #fff; font-weight: 800; letter-spacing: 0; }
-:root[data-theme="dark"] h1::after { background: var(--accent); box-shadow: none; width: 46px; }
-:root[data-theme="dark"] .titre-groupe { color: var(--muet); letter-spacing: 0.16em; }
+:root[data-theme="dark"] h1 { background: none; }
+:root[data-theme="dark"] h1::after { box-shadow: none; }
+:root[data-theme="dark"] .titre-groupe { letter-spacing: 0.16em; }
 
 /* cartes et boutons : verre sombre, coins très ronds */
 :root[data-theme="dark"] .lien-carte, :root[data-theme="dark"] li, :root[data-theme="dark"] .carte-technique,
 :root[data-theme="dark"] details.accordeon, :root[data-theme="dark"] .programme details, :root[data-theme="dark"] .formulaire {
-  background: rgba(255, 255, 255, 0.045); border: 1px solid var(--trait); border-radius: 20px; backdrop-filter: blur(14px);
   box-shadow: none;
 }
-:root[data-theme="dark"] .lien-carte { border-left: 1px solid var(--trait); position: relative; overflow: hidden; }
-:root[data-theme="dark"] .lien-carte::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--c, var(--accent)); }
+:root[data-theme="dark"] .lien-carte { position: relative; overflow: hidden; }
+:root[data-theme="dark"] .lien-carte::before { content: ""; position: absolute; inset: 0 auto 0 0; }
 :root[data-theme="dark"] .lien-carte:hover, :root[data-theme="dark"] .lien-carte:active { box-shadow: 0 0 0 1px color-mix(in srgb, var(--c, var(--accent)) 70%, transparent); }
 :root[data-theme="dark"] .bouton, :root[data-theme="dark"] button.bouton {
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 80%, #1a2cff), color-mix(in srgb, var(--accent) 55%, #7a2cff));
-  border: 0; border-radius: 16px; box-shadow: none; font-weight: 700;
 }
-:root[data-theme="dark"] .bouton.secondaire { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--trait); }
-:root[data-theme="dark"] .chip, :root[data-theme="dark"] .puce-filtre { border-radius: 999px; background: rgba(255, 255, 255, 0.06); }
-:root[data-theme="dark"] .barre { background: rgba(2, 3, 10, 0.6); border-bottom: 0; }
-:root[data-theme="dark"] .barre a { border-radius: 999px; }
 
 /* ---------- Accueil : quatre grandes cartes + médaillon central ---------- */
-body.accueil::before { background: #000 !important; }
+
 body.accueil::after { background: none !important; }
-body.accueil .entete-accueil img { display: none; }
-body.accueil .entete-accueil h1 { font-size: 38px; font-weight: 300; letter-spacing: 0; text-shadow: none; }
-body.accueil .entete-accueil h1 strong { font-weight: 800; }
+
+body.accueil .entete-accueil h1 { text-shadow: none; }
+
 body.accueil .entete-accueil { margin-bottom: 4px; }
 
 body.accueil .tuiles { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 0 6px; }
@@ -1332,22 +1219,20 @@ body.accueil .tuiles .tuile {
   transition: transform .12s;
 }
 body.accueil .tuiles .tuile:nth-child(1) { --g1: #c7790c; --g2: #5a2a05; }
-body.accueil .tuiles .tuile:nth-child(2) { --g1: #7a45e6; --g2: #2c1766; align-items: flex-end; text-align: right; }
-body.accueil .tuiles .tuile:nth-child(3) { --g1: #2a62e8; --g2: #0e2466; justify-content: flex-end; }
-body.accueil .tuiles .tuile:nth-child(4) { --g1: #1f9a68; --g2: #07372a; justify-content: flex-end; align-items: flex-end; text-align: right; }
+body.accueil .tuiles .tuile:nth-child(2) { --g1: #7a45e6; --g2: #2c1766; }
+body.accueil .tuiles .tuile:nth-child(3) { --g1: #2a62e8; --g2: #0e2466; }
+body.accueil .tuiles .tuile:nth-child(4) { --g1: #1f9a68; --g2: #07372a; }
 body.accueil .tuile:active { transform: scale(0.97); }
-body.accueil .tuile .icone {
-  position: absolute; width: 130px; height: 130px; border-radius: 0; background: none !important; box-shadow: none !important;
-  right: -14px; bottom: -14px; margin: 0; display: block;
+body.accueil .tuile .icone { border-radius: 0; background: none !important; box-shadow: none !important; bottom: -14px; display: block;
 }
 body.accueil .tuile .icone::before { display: none; }
-body.accueil .tuile .icone svg { width: 100%; height: 100%; stroke: rgba(255, 255, 255, 0.16); stroke-width: 1.6; }
+body.accueil .tuile .icone svg { width: 100%; height: 100%; }
 body.accueil .tuiles .tuile:nth-child(odd) .icone { left: auto; right: -14px; }
 body.accueil .tuiles .tuile:nth-child(even) .icone { right: auto; left: -14px; }
 body.accueil .tuiles .tuile:nth-child(-n+2) .icone { top: auto; bottom: -14px; }
-body.accueil .tuile .libelle { position: relative; align-items: inherit; font-size: 25px; font-weight: 800; line-height: 1.05; color: #fff; text-shadow: none; }
-body.accueil .tuile .detail { font-size: 14px; font-weight: 500; opacity: .85; margin-top: 6px; text-shadow: none; }
-body.accueil .tuile.tuile-grade { border: 1px solid rgba(255, 255, 255, 0.16); }
+body.accueil .tuile .libelle { position: relative; line-height: 1.05; text-shadow: none; }
+body.accueil .tuile .detail { font-weight: 500; margin-top: 6px; text-shadow: none; }
+
 body.accueil .tuile.tuile-grade .libelle { color: #fff; }
 body.accueil .tuiles > .medaillon {
   position: absolute; left: 50%; top: 50%; width: 118px; height: 118px; transform: translate(-50%, -50%); border-radius: 50%;
@@ -1355,24 +1240,14 @@ body.accueil .tuiles > .medaillon {
 }
 body.accueil .tuiles > .medaillon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#4d9bff, #a78bfa, #ff5fd0, #ffd23f, #34e08f, #4d9bff); }
 body.accueil .tuiles > .medaillon img { position: absolute; inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); border-radius: 50%; background: #05070f; object-fit: contain; padding: 2px; }
-body.accueil .reseau { background: rgba(255, 255, 255, 0.07); }
 
 /* guirlande de Noël */
-.guirlande { position: absolute; top: 0; left: 0; right: 0; height: 56px; display: flex; justify-content: space-around; pointer-events: none; z-index: 3; }
-.guirlande::before { content: ""; position: absolute; left: -5%; right: -5%; top: 4px; height: 26px; border-top: 2px solid #1e2330; border-radius: 50%; }
-.guirlande i { width: 9px; height: 15px; margin-top: 14px; border-radius: 50% 50% 55% 55%; background: var(--k); box-shadow: 0 0 14px 3px var(--k); animation: lueur 2.4s ease-in-out infinite; }
-.guirlande i:nth-child(even) { margin-top: 22px; }
+
 @keyframes lueur { 50% { opacity: .45; } }
-@media (prefers-reduced-motion: reduce) { .guirlande i { animation: none; } }
-:root:not([data-theme="dark"]) .guirlande { display: none; }
-body.accueil { padding-top: calc(60px + env(safe-area-inset-top)); }
-body.accueil .tuiles .tuile, :root[data-theme="dark"] body.accueil .tuiles .tuile.tuile-grade {
-  background: linear-gradient(150deg, color-mix(in srgb, var(--g1) 78%, #000), color-mix(in srgb, var(--g2) 70%, #000)) !important;
-}
-.guirlande { overflow: hidden; }
+
 html, body { overflow-x: hidden; }
 body.accueil .btn-fond { display: none; }
-body.accueil { padding-top: calc(28px + env(safe-area-inset-top)); } .guirlande { display: none; }
+body.accueil { padding-top: calc(28px + env(safe-area-inset-top)); } 
 
 /* =====================================================================
    STYLE « MARINE ET OR » (décembre 2026, version 4 choisie par le club)
@@ -1384,9 +1259,9 @@ body.accueil { padding-top: calc(28px + env(safe-area-inset-top)); } .guirlande 
   --texte: #f1e7cf; --muet: #9aa3bd; --trait: rgba(217, 180, 90, 0.34);
   --or: #d9b45a; --or-clair: #f5e6b8; --neon: #d9b45a; --filigrane: 0.18;
 }
-:root[data-theme="dark"] body { background: linear-gradient(180deg, #0b1730, #060c1c) fixed; color: var(--texte); --accent: #d9b45a !important; }
+:root[data-theme="dark"] body { color: var(--texte); --accent: #d9b45a !important; }
 :root[data-theme="dark"] #ciel { display: none; }
-:root[data-theme="dark"] body:not(.accueil) { background-image: linear-gradient(180deg, #0b1730, #060c1c); }
+
 :root[data-theme="dark"] body::before { filter: drop-shadow(0 0 30px rgba(217, 180, 90, .25)); }
 
 /* titres à empattement, or */
@@ -1423,12 +1298,12 @@ body.accueil { padding-top: calc(28px + env(safe-area-inset-top)); } .guirlande 
 :root[data-theme="dark"] .date-badge { box-shadow: none; }
 
 /* ---------- Accueil : logo en tête, quatre cartes à filet or ---------- */
-body.accueil::before { background: url("logo-club.png") center 58% / min(125vw, 700px) no-repeat !important; opacity: .13; }
+body.accueil::before { background: url("../img/logo-club.png") center 58% / min(125vw, 700px) no-repeat !important; opacity: .13; }
 body.accueil .entete-accueil { display: block; text-align: center; padding-top: 6px; }
 body.accueil .entete-accueil img { display: block !important; width: 124px; height: 124px; margin: 0 auto 6px; object-fit: contain; filter: drop-shadow(0 0 18px rgba(217, 180, 90, .45)); }
 body.accueil .entete-accueil h1 { font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 400; letter-spacing: 0.2em; color: #d9b45a; -webkit-text-fill-color: #d9b45a; }
 body.accueil .entete-accueil h1 strong { font-weight: 400; }
-body.accueil .devise { font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #a9a58f; font-style: normal; margin-top: 4px; }
+body.accueil .devise { font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; font-style: normal; margin-top: 4px; }
 body.accueil .tuiles > .medaillon { display: none; }
 body.accueil .tuiles .tuile, :root[data-theme="dark"] body.accueil .tuiles .tuile.tuile-grade {
   background: rgba(15, 28, 58, 0.72) !important; border: 1px solid rgba(217, 180, 90, .55); border-radius: 6px; box-shadow: none;
@@ -1443,9 +1318,7 @@ body.accueil .reseau svg { stroke: #d9b45a; }
 .lien-discret { text-align: center; margin: 22px 0 6px; font-size: 13px; }
 .lien-discret a { color: var(--muet); text-decoration: underline; text-underline-offset: 3px; }
 body.accueil .entete-accueil h1 strong { margin-left: 0.4em; }
-:root[data-theme="dark"] body, :root[data-theme="dark"] body:not(.accueil) {
-  background: linear-gradient(180deg, #0b1730, #060c1c) no-repeat fixed !important; background-color: #060c1c !important;
-}
+
 :root[data-theme="dark"] body:not(.accueil)::before { opacity: var(--filigrane); }
 /* le fond est porté par la racine : le logo (z-index -1) s'affiche donc au-dessus du fond */
 :root[data-theme="dark"] { background: linear-gradient(180deg, #0b1730, #060c1c) no-repeat fixed #060c1c !important; }
@@ -1473,7 +1346,6 @@ body.accueil .entete-accueil h1 strong { margin-left: 0.4em; }
 .titre-groupe::before, .titre-groupe::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--or, var(--accent))); }
 .titre-groupe::after { transform: scaleX(-1); }
 body.page-infos h1, body.page-infos > p { text-align: center; }
-body.page-infos h1::after { left: 50%; transform: translateX(-50%); }
 
 /* ----- Devenir professeur : un seul diplôme affiché ----- */
 .choix-diplome { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 6px; }
@@ -1488,3 +1360,9 @@ body.page-infos h1::after { left: 50%; transform: translateX(-50%); }
 .diplome.actif { display: block; }
 body.page-infos h1 { justify-content: center; }
 :root[data-theme] body.page-infos h1::after { left: 50%; transform: translateX(-50%); }
+
+/* ----- Page Confidentialité : encarts de texte ----- */
+.encart { background: var(--surface); border: 1px solid var(--trait); border-radius: 8px; padding: 12px 16px; margin: 0 0 14px; line-height: 1.5; }
+.encart ul { padding-left: 20px; margin: 6px 0; }
+.encart .bouton { margin-top: 6px; }
+.encart ul li { background: none !important; border: 0 !important; box-shadow: none !important; padding: 2px 0 !important; margin: 3px 0 !important; list-style: disc; display: list-item; }

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Les infos du club</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
 </head>
 <body style="--accent: var(--soleil)">
   <nav class="barre"><div class="barre-contenu"><a class="barre-accueil" href="accueil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a></div></nav>
@@ -14,8 +14,8 @@
   <p id="vide" class="message-vide" hidden>Aucune information pour le moment.</p>
   <a class="bouton" href="formation.html">🎓 Devenir professeur de judo</a>
   <a class="bouton secondaire" href="accueil.html">Retour à l'accueil</a>
-  <script src="infos-data.js"></script>
-  <script src="infos-commun.js"></script>
+  <script src="donnees/infos-data.js"></script>
+  <script src="js/infos-commun.js"></script>
   <script>
     const zone = document.getElementById("liste");
     const infos = infosTriees();

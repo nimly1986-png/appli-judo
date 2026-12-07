@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Espace administrateur</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="theme.js"></script>
-  <script src="admin-garde.js"></script>
-  <script src="categorie.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+  <script src="js/admin-garde.js"></script>
+  <script src="js/categorie.js"></script>
 </head>
 <body style="--accent: var(--violet)">
   <nav class="barre"><div class="barre-contenu"><a class="barre-accueil" href="admin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Espace admin</a></div></nav>
@@ -41,7 +41,7 @@
     <label>Au club depuis (année d'inscription)
       <input id="entree" type="number" inputmode="numeric" min="1960" max="2100" step="1" placeholder="ex : 2019">
     </label>
-    <label>Photo (facultative)
+    <label>Photo (facultative, avec l'accord des parents)
       <input id="photo" type="file" accept="image/*">
     </label>
     <button id="retirer-photo" class="bouton secondaire" type="button" hidden>Retirer la photo</button>
@@ -87,7 +87,7 @@
       <input id="contact2-tel" type="tel" inputmode="tel" autocomplete="off" placeholder="Téléphone de cette personne">
       <input id="contact2-email" type="email" inputmode="email" autocomplete="off" placeholder="E-mail de cette personne">
       <label>Commentaires du dossier
-        <textarea id="commentaires" rows="2" placeholder="Réductions, numéro de dossier Pass'Sport, remarques"></textarea>
+        <textarea id="commentaires" rows="2" placeholder="Réductions, n° Pass'Sport, remarques (aucune information médicale)"></textarea>
       </label>
     </fieldset>
 
@@ -169,10 +169,10 @@
 
   <a class="bouton secondaire" href="admin.html">⬅ Espace administrateur</a>
 
-  <script src="judo-commun.js"></script>
-  <script src="competitions-data.js"></script>
-  <script src="competitions-commun.js"></script>
-  <script src="admin-fiches.js"></script>
-  <script src="assistant-fiche.js"></script>
+  <script src="js/judo-commun.js"></script>
+  <script src="donnees/competitions-data.js"></script>
+  <script src="js/competitions-commun.js"></script>
+  <script src="js/admin-fiches.js"></script>
+  <script src="js/assistant-fiche.js"></script>
 </body>
 </html>

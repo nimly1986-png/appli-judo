@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confidentialité – JCO Chandieu</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<!-- BROUILLON (7 décembre 2026) : à faire valider par le bureau avant publication.
+     Les passages [entre crochets] sont à compléter. -->
+<body class="page-infos" style="--accent: var(--jaune)">
+  <nav class="barre"><div class="barre-contenu"><a class="barre-accueil" href="accueil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a></div></nav>
+  <h1>Confidentialité</h1>
+
+  <h2 class="titre-groupe">Vos données restent sur votre téléphone</h2>
+  <div class="encart">
+    <p>Cette application n'a pas de serveur : rien de ce que vous saisissez n'est envoyé au club ni à un tiers. Les informations sont enregistrées uniquement dans le navigateur de l'appareil que vous utilisez.</p>
+    <p>Ce qui peut être enregistré sur cet appareil :</p>
+    <ul>
+      <li>la fiche de votre judoka (prénom, nom, date de naissance, ceinture, n° de licence) ;</li>
+      <li>vos favoris, votre agenda de compétitions et vos préférences d'affichage ;</li>
+      <li>pour les membres du bureau : les dossiers d'inscription saisis sur cet appareil.</li>
+    </ul>
+    <p>Aucune information médicale n'est enregistrée : seulement la mention « certificat fourni » et sa date.</p>
+  </div>
+
+  <h2 class="titre-groupe">Effacer vos données</h2>
+  <div class="encart">
+    <p>Ce bouton supprime tout ce que l'application a enregistré sur <strong>cet appareil</strong>. Cela ne peut pas être annulé.</p>
+    <button class="bouton secondaire" id="effacer" type="button">Effacer les données de cet appareil</button>
+    <p id="effacer-ok" class="note-source" hidden>Données effacées.</p>
+  </div>
+
+  <h2 class="titre-groupe">Vos droits</h2>
+  <div class="encart">
+    <p>Vous pouvez demander l'accès, la correction ou la suppression des informations que le club détient sur vous ou votre enfant (dossier d'inscription, licence) en écrivant à : [adresse e-mail du club]. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+  </div>
+
+  <h2 class="titre-groupe">Mentions légales</h2>
+  <div class="encart">
+    <p><strong>Éditeur :</strong> [nom officiel de l'association], association loi 1901, [adresse du siège], Saint-Pierre-de-Chandieu.</p>
+    <p><strong>Directeur de la publication :</strong> [prénom et nom du président].</p>
+    <p><strong>Hébergement :</strong> GitHub Pages, service de GitHub, Inc. [adresse à vérifier sur docs.github.com].</p>
+  </div>
+
+  <a class="bouton secondaire" href="infos-pratiques.html">⬅ Retour</a>
+  <script>
+    document.getElementById("effacer").addEventListener("click", function () {
+      // pas de fenêtre de confirmation du navigateur : on demande un second toucher
+      var b = this;
+      if (!b.dataset.confirme) { b.dataset.confirme = "1"; b.textContent = "Toucher encore pour confirmer"; return; }
+      try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}
+      b.hidden = true; document.getElementById("effacer-ok").hidden = false;
+    });
+  </script>
+</body>
+</html>
