@@ -1048,7 +1048,7 @@ body.accueil .tuile .detail { display: block; }
 body:not(.accueil)::before {
   content: ""; position: fixed; z-index: -1; pointer-events: none;
   left: 50%; top: 52%; width: min(92vw, 560px); aspect-ratio: 1; transform: translate(-50%, -50%);
-  background: url("../img/logo-club.png") center / contain no-repeat;
+  background: url("../img/logo-filigrane.webp") center / contain no-repeat;
   opacity: var(--filigrane);
 }
 @media print { body::before { display: none !important; } }
@@ -1298,7 +1298,7 @@ body.accueil { padding-top: calc(28px + env(safe-area-inset-top)); }
 :root[data-theme="dark"] .date-badge { box-shadow: none; }
 
 /* ---------- Accueil : logo en tête, quatre cartes à filet or ---------- */
-body.accueil::before { background: url("../img/logo-club.png") center 58% / min(125vw, 700px) no-repeat !important; opacity: .13; }
+body.accueil::before { background: url("../img/logo-filigrane.webp") center 58% / min(125vw, 700px) no-repeat !important; opacity: .13; }
 body.accueil .entete-accueil { display: block; text-align: center; padding-top: 6px; }
 body.accueil .entete-accueil img { display: block !important; width: 124px; height: 124px; margin: 0 auto 6px; object-fit: contain; filter: drop-shadow(0 0 18px rgba(217, 180, 90, .45)); }
 body.accueil .entete-accueil h1 { font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 400; letter-spacing: 0.2em; color: #d9b45a; -webkit-text-fill-color: #d9b45a; }
