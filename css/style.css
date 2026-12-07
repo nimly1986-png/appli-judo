@@ -1414,3 +1414,164 @@ body.page-infos h1 { justify-content: center; }
 .ceinture-dessin.petite svg { width: 44px; height: 21px; }
 .ceinture-ligne .ceinture-dessin svg { width: 92px; height: 44px; }
 .ceintures-choix .ceinture-dessin svg { width: 46px; height: 22px; }
+
+/* =====================================================================
+   THÈME « TATAMI ZEN » (version 3.1 choisie le 7 décembre 2026) — thème par défaut
+   Papier washi, encre, soleil rouge ; boutons arrondis façon sceau japonais ;
+   une couleur douce par rubrique ; ruban de ceinture du judoka en fil rouge.
+   Le mode nuit (bouton lune) garde le style marine et or.
+   Pour revenir en arrière : supprimer ce bloc et la ligne « zen » de js/theme.js.
+   ===================================================================== */
+@font-face { font-family: "Lora"; src: url("../polices/lora.woff") format("woff"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("../polices/lora-italique.woff") format("woff"); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../polices/inter.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../polices/inter-semigras.woff") format("woff"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Kanji JCO"; src: url("../polices/kanji.woff") format("woff"); font-display: swap; }
+
+:root[data-theme="zen"] {
+  color-scheme: light;
+  --washi: #f4efe6; --papier: #fbf8f2; --encre: #1c1c1c; --encre-2: #5b554c;
+  --fond: #f4efe6; --fond-2: #ece5d8; --surface: #fbf8f2; --surface-2: #f6f1e8;
+  --texte: #1c1c1c; --muet: #5b554c; --trait: #ddd3c3; --soleil: #c8102e;
+  --barre: rgba(244, 239, 230, 0.9); --ombre: rgba(60, 45, 20, 0.12); --tissage: rgba(120, 100, 70, 0.035);
+  --halo-1: transparent; --halo-2: transparent; --calque: rgba(60, 45, 20, 0.06);
+  /* couleurs japonaises douces, une par rubrique */
+  --vermillon: #c8102e; --indigo: #3b5b92; --matcha: #5f8545; --ocre: #b9862a;
+  --jaune: #b9862a; --orange: #c0562a; --vert: #5f8545; --bleu: #3b5b92; --rouge: #c8102e;
+  --marron: #7b4a2a; --blanc: #5b554c; --violet: #6b4f8a;
+  --police-titre: "Lora", Georgia, serif; --police: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --rayon: 20px; --mix-fonce: #2a2622; --mix-part: 88%;
+  background: var(--washi) !important;
+}
+:root[data-theme="zen"] body { background: transparent !important; color: var(--encre);
+  background-image: repeating-linear-gradient(0deg, var(--tissage) 0 2px, transparent 2px 6px) !important; }
+:root[data-theme="zen"] #ciel { display: none; }
+/* grand 柔道 en filigrane, très discret, à la place du logo */
+:root[data-theme="zen"] body::before, :root[data-theme="zen"] body.accueil::before {
+  content: "柔道" !important; background: none !important; opacity: 1 !important; filter: none !important;
+  position: fixed; inset: auto -30px 40px auto; width: auto; height: auto; writing-mode: vertical-rl; z-index: -1;
+  font: 240px/1 "Kanji JCO", serif; color: rgba(28, 28, 28, 0.035); pointer-events: none;
+}
+
+/* ---------- titres ---------- */
+:root[data-theme="zen"] h1, :root[data-theme="zen"] h2 { font-family: var(--police-titre); -webkit-text-fill-color: currentColor; letter-spacing: 0; }
+:root[data-theme="zen"] h1 { font-size: 29px; font-weight: 600; color: var(--encre); border-left: 0; padding-left: 0; margin: 10px 0 14px; }
+:root[data-theme="zen"] h1::after { display: none; }
+:root[data-theme="zen"] h2 { font-size: 20px; font-weight: 600; color: var(--encre); }
+:root[data-theme="zen"] .titre-groupe { color: var(--encre-2); font-family: var(--police-titre); font-style: italic; letter-spacing: .02em; text-transform: none; }
+:root[data-theme="zen"] .titre-groupe::before, :root[data-theme="zen"] .titre-groupe::after { background: var(--vermillon) !important; opacity: .5; }
+/* médaillon du titre -> sceau japonais (hanko) aux coins arrondis */
+:root[data-theme="zen"] .medaillon { width: 40px; height: 40px; border-radius: 12px; background: var(--c, var(--accent)) !important; box-shadow: 0 3px 8px -4px rgba(0,0,0,.35); }
+:root[data-theme="zen"] .medaillon::before { inset: 3px; border-radius: 9px; border-color: rgba(255,255,255,.35); }
+:root[data-theme="zen"] .medaillon svg { width: 22px; height: 22px; filter: none; stroke: #fff; }
+:root[data-theme="zen"] .medaillon.or { background: var(--encre) !important; }
+
+/* ---------- barre du haut ---------- */
+:root[data-theme="zen"] .barre-contenu { background: var(--barre); border-bottom: 1px solid var(--trait); }
+:root[data-theme="zen"] .barre a { border-radius: 999px; background: var(--papier); border: 1.5px solid var(--trait); color: var(--encre); font-weight: 600; }
+:root[data-theme="zen"] .barre svg { stroke: var(--vermillon); }
+:root[data-theme="zen"] .bouton-theme { border-radius: 999px; background: var(--papier); border: 1.5px solid var(--trait); color: var(--encre); }
+:root[data-theme="zen"] .bouton-theme svg { stroke: var(--encre); }
+
+/* ---------- boutons : galets arrondis, encre ou couleur de rubrique ---------- */
+:root[data-theme="zen"] .bouton, :root[data-theme="zen"] button.bouton {
+  border-radius: 999px !important; border: 0 !important; padding: 14px 24px; font: 600 16.5px var(--police); letter-spacing: 0;
+  background: var(--encre) !important; color: #fff !important; text-shadow: none; box-shadow: 0 6px 14px -8px rgba(0,0,0,.45) !important;
+}
+:root[data-theme="zen"] .bouton:active { transform: scale(.98); }
+:root[data-theme="zen"] .bouton.secondaire { background: var(--papier) !important; color: var(--encre) !important; border: 1.5px solid var(--encre) !important; box-shadow: none !important; }
+:root[data-theme="zen"] .bouton.danger { background: var(--vermillon) !important; }
+:root[data-theme="zen"] .bouton:disabled { opacity: .4; }
+:root[data-theme="zen"] .chip, :root[data-theme="zen"] .puce-filtre, :root[data-theme="zen"] .puce {
+  border-radius: 999px !important; background: var(--papier) !important; border: 1.5px solid var(--trait) !important; color: var(--encre) !important; box-shadow: none !important; text-shadow: none !important;
+}
+:root[data-theme="zen"] .chip.actif { background: var(--encre) !important; color: #fff !important; border-color: var(--encre) !important; }
+:root[data-theme="zen"] select, :root[data-theme="zen"] input, :root[data-theme="zen"] textarea {
+  border-radius: 14px; border: 1.5px solid var(--trait); background: var(--papier); color: var(--encre); font-family: var(--police); }
+:root[data-theme="zen"] select:focus, :root[data-theme="zen"] input:focus, :root[data-theme="zen"] textarea:focus { border-color: var(--encre); box-shadow: 0 0 0 3px rgba(28,28,28,.08); outline: none; }
+:root[data-theme="zen"] :focus-visible { outline: 2px solid var(--vermillon); outline-offset: 2px; }
+
+/* ---------- cartes, listes, repliables ---------- */
+:root[data-theme="zen"] .lien-carte, :root[data-theme="zen"] li, :root[data-theme="zen"] .carte-technique,
+:root[data-theme="zen"] details.accordeon, :root[data-theme="zen"] .programme details, :root[data-theme="zen"] .formulaire,
+:root[data-theme="zen"] details.repli, :root[data-theme="zen"] .encart, :root[data-theme="zen"] .competition, :root[data-theme="zen"] .carte-judoka {
+  background: var(--papier) !important; border: 1.5px solid var(--trait) !important; border-radius: var(--rayon) !important; box-shadow: none !important; backdrop-filter: none !important; color: var(--encre);
+}
+:root[data-theme="zen"] .lien-carte { --c: var(--accent) !important; }
+:root[data-theme="zen"] .lien-carte::before { display: none; }
+:root[data-theme="zen"] .lien-carte .ico { width: 44px; height: 44px; border-radius: 14px; background: var(--c); display: inline-grid; place-items: center; font-size: 22px; flex: none; }
+:root[data-theme="zen"] .lien-carte strong { font: 600 17px var(--police-titre); color: var(--encre); }
+:root[data-theme="zen"] .lien-carte small { color: var(--encre-2); }
+:root[data-theme="zen"] .competition { border-left: 1.5px solid var(--trait) !important; }
+:root[data-theme="zen"] .date-badge { border-radius: 14px !important; box-shadow: none !important; }
+:root[data-theme="zen"] a { color: var(--vermillon); }
+:root[data-theme="zen"] .lien-carte, :root[data-theme="zen"] .tuile { color: var(--encre); }
+
+/* ---------- réseaux sociaux : galets ---------- */
+:root[data-theme="zen"] .reseau { border-radius: 999px !important; background: var(--papier) !important; border: 1.5px solid var(--encre) !important; color: var(--encre) !important; letter-spacing: 0; font-weight: 600; }
+:root[data-theme="zen"] .reseau svg { stroke: var(--encre) !important; }
+
+/* ---------- accueil ---------- */
+:root[data-theme="zen"] body.accueil .entete-accueil img { width: 150px; height: 150px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.15)); }
+:root[data-theme="zen"] body.accueil .entete-accueil h1 { font: 600 30px/1.1 var(--police-titre); letter-spacing: .06em; color: var(--encre); -webkit-text-fill-color: var(--encre); }
+:root[data-theme="zen"] body.accueil .entete-accueil h1 strong { font-weight: 600; }
+:root[data-theme="zen"] body.accueil .devise { font: italic 16px var(--police-titre); letter-spacing: 0; text-transform: none; color: var(--encre-2); display: flex; align-items: center; justify-content: center; gap: 10px; }
+:root[data-theme="zen"] body.accueil .devise::before, :root[data-theme="zen"] body.accueil .devise::after { content: ""; width: 32px; height: 1px; background: var(--vermillon); opacity: .6; }
+:root[data-theme="zen"] body.accueil .fil { border-radius: 999px; background: var(--papier); border: 1.5px solid var(--trait); }
+:root[data-theme="zen"] body.accueil .fil-titre { background: var(--vermillon); color: #fff; border-radius: 999px; }
+:root[data-theme="zen"] body.accueil .tuiles .tuile, :root[data-theme="zen"] body.accueil .tuiles .tuile.tuile-grade {
+  position: relative; overflow: hidden; background: var(--papier) !important; border: 1.5px solid var(--trait) !important; border-radius: 22px !important;
+  box-shadow: 0 8px 18px -14px rgba(60,45,20,.5) !important; align-items: flex-start !important; justify-content: flex-end !important; text-align: left !important;
+  min-height: 146px; padding: 16px 14px 14px !important;
+}
+:root[data-theme="zen"] body.accueil .tuiles .tuile:nth-of-type(1) { --c: var(--indigo) !important; }
+:root[data-theme="zen"] body.accueil .tuiles .tuile:nth-of-type(2) { --c: var(--vermillon) !important; }
+:root[data-theme="zen"] body.accueil .tuiles .tuile:nth-of-type(3) { --c: var(--matcha) !important; }
+:root[data-theme="zen"] body.accueil .tuiles .tuile:nth-of-type(4) { --c: var(--ocre) !important; }
+/* lavis d'aquarelle + kanji de la rubrique */
+:root[data-theme="zen"] body.accueil .tuile::before { content: ""; position: absolute; width: 120px; height: 120px; border-radius: 50%; top: -38px; right: -30px; background: var(--c); opacity: .12; }
+:root[data-theme="zen"] body.accueil .tuile::after { content: attr(data-kanji); position: absolute; top: 12px; right: 14px; font: 22px "Kanji JCO", serif; color: var(--c); }
+:root[data-theme="zen"] body.accueil .tuile .icone { position: absolute !important; top: 14px; left: 14px; width: 48px; height: 48px; border-radius: 15px; background: var(--c) !important; display: grid; place-items: center; box-shadow: none !important; }
+:root[data-theme="zen"] body.accueil .tuile .icone::before, :root[data-theme="zen"] body.accueil .tuile .icone::after { display: none !important; }
+:root[data-theme="zen"] body.accueil .tuile .icone svg { width: 26px; height: 26px; stroke: #fff !important; stroke-width: 2.4; filter: none !important; }
+:root[data-theme="zen"] body.accueil .tuile .libelle { font: 600 17px/1.15 var(--police-titre); color: var(--encre) !important; align-items: flex-start; margin-top: 56px; text-shadow: none !important; }
+:root[data-theme="zen"] body.accueil .tuile .detail { font: 12.5px var(--police); color: var(--encre-2) !important; margin-top: 3px; opacity: 1; text-transform: none; letter-spacing: 0; }
+:root[data-theme="zen"] body.accueil .reseau { background: var(--papier) !important; }
+:root[data-theme="zen"] body.accueil .btn-fond { display: none; }
+:root[data-theme="zen"] body.accueil .pied a { color: var(--encre-2); }
+
+/* ---------- ruban de ceinture du judoka (fil rouge, toutes les pages) ---------- */
+.ruban-ceinture { position: fixed; top: calc(26px + env(safe-area-inset-top)); right: -66px; width: 240px; height: 28px; transform: rotate(38deg); z-index: 60; pointer-events: none;
+  background: var(--ruban); box-shadow: 0 2px 4px rgba(0,0,0,.2), inset 0 0 0 1px rgba(0,0,0,.14); display: flex; align-items: center; justify-content: center; }
+.ruban-ceinture::before, .ruban-ceinture::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: rgba(0,0,0,.16); }
+.ruban-ceinture::before { top: 7px; } .ruban-ceinture::after { bottom: 7px; }
+.ruban-ceinture span { font: 700 10px var(--police, sans-serif); letter-spacing: .05em; text-transform: uppercase; color: #2b2208; background: rgba(255,255,255,.72); padding: 1px 8px; border-radius: 8px; }
+@media (min-width: 700px) { .ruban-ceinture { right: calc((100vw - 640px) / 2 - 66px); } }
+@media print { .ruban-ceinture { display: none; } }
+
+/* ---------- progression des ceintures (fiche du judoka) ---------- */
+.progression-ceintures { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin: 10px 0 2px; }
+.progression-ceintures i { height: 9px; border-radius: 3px; background: var(--a); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+.progression-ceintures i.futur { opacity: .25; }
+.progression-ceintures i.ici { outline: 2px solid var(--texte); outline-offset: 1px; }
+.progression-legende { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muet); margin-bottom: 8px; }
+
+/* ----- zen : bouton lune décalé pour laisser la place au ruban de ceinture ----- */
+html.avec-ruban .bouton-theme { right: max(118px, calc((100vw - 640px) / 2 + 118px)); }
+/* ----- zen : fiche du judoka, bandeau d'en-tête en papier (le ruban porte la couleur) ----- */
+:root[data-theme="zen"] .carte-judoka { text-align: center; }
+:root[data-theme="zen"] .carte-judoka::before { background: var(--fond-2); opacity: 1; border-radius: 18px 18px 0 0; }
+:root[data-theme="zen"] .carte-photo { border-color: var(--vermillon) !important; background: var(--papier) !important; }
+/* ----- zen : tuiles des autres pages (espace admin…) = même style que l'accueil ----- */
+:root[data-theme="zen"] body:not(.accueil) .tuiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+:root[data-theme="zen"] body:not(.accueil) .tuiles .tuile {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; text-align: left;
+  min-height: 132px; padding: 14px; background: var(--papier) !important; border: 1.5px solid var(--trait) !important; border-radius: 22px !important;
+  box-shadow: 0 8px 18px -14px rgba(60,45,20,.5) !important; text-decoration: none; color: var(--encre); overflow: hidden;
+}
+:root[data-theme="zen"] body:not(.accueil) .tuiles .tuile::before { content: ""; position: absolute; width: 110px; height: 110px; border-radius: 50%; top: -40px; right: -34px; background: var(--c); opacity: .12; }
+:root[data-theme="zen"] body:not(.accueil) .tuile .icone { position: absolute !important; top: 14px; left: 14px; width: 46px; height: 46px; margin: 0; border-radius: 15px; background: var(--c) !important; box-shadow: none !important; display: grid; place-items: center; }
+:root[data-theme="zen"] body:not(.accueil) .tuile .icone::before, :root[data-theme="zen"] body:not(.accueil) .tuile .icone::after { display: none !important; }
+:root[data-theme="zen"] body:not(.accueil) .tuile .icone svg { width: 26px; height: 26px; stroke: #fff !important; stroke-width: 2.4; filter: none !important; }
+:root[data-theme="zen"] body:not(.accueil) .tuile .libelle { display: flex; flex-direction: column; margin-top: 54px; font: 600 16px/1.2 var(--police-titre); color: var(--encre) !important; text-shadow: none !important; }
+:root[data-theme="zen"] body:not(.accueil) .tuile .detail { font: 12px var(--police); color: var(--encre-2) !important; margin-top: 3px; opacity: 1; }

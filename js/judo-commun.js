@@ -240,6 +240,23 @@ function creerCarte(fiche) {
   ligneCeinture.appendChild(creer("span", "", "Ceinture " + (fiche.ceinture || "blanche").toLowerCase()));
   carte.appendChild(ligneCeinture);
 
+  // progression : toutes les ceintures, de la blanche à la noire ; celle du judoka est entourée
+  const rang = ceintures.findIndex(function (c) { return c.nom === (fiche.ceinture || "Blanche"); });
+  const prog = creer("div", "progression-ceintures");
+  ceintures.forEach(function (c, i) {
+    const b = creer("i", i < rang ? "" : (i === rang ? "ici" : "futur"));
+    b.style.setProperty("--a", c.liseret ? "linear-gradient(90deg,#fff 40%," + c.couleurs[1] + " 40% 60%,#fff 60%)"
+      : (c.couleurs[1] ? "linear-gradient(90deg," + c.couleurs[0] + " 50%," + c.couleurs[1] + " 50%)" : c.couleurs[0]));
+    b.title = c.nom; prog.appendChild(b);
+  });
+  carte.appendChild(prog);
+  const suivante = ceintures[rang + 1];
+  const leg = creer("div", "progression-legende");
+  leg.appendChild(creer("span", "", "Blanche"));
+  leg.appendChild(creer("span", "", suivante ? "Prochaine : " + suivante.nom.toLowerCase() : "Ceinture noire"));
+  leg.appendChild(creer("span", "", "Noire"));
+  carte.appendChild(leg);
+
   // licence et ancienneté dans le club
   const anciennete = texteAnciennete(fiche.entree);
   if (fiche.licence || anciennete) {

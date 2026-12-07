@@ -7,6 +7,7 @@
 | `js/` | Le code qui fait fonctionner les pages (un fichier par page, plus les fichiers communs : `theme.js`, `judo-commun.js`, `categorie.js`…). |
 | `donnees/` | Les informations du club à mettre à jour chaque saison : compétitions, cours et tarifs, équipement, infos, réseaux sociaux, techniques, lexique. |
 | `img/` | Logo du club et images. |
+| `polices/` | Polices du thème Tatami zen (Lora, Inter, kanji), licence libre SIL OFL. |
 | `_archive/` | Anciens fichiers qui ne servent plus (gardés au cas où). |
 
 Les pages `admin-*.html` forment l'espace du bureau (protégé par un code sur l'appareil : ce n'est **pas** une vraie sécurité).
