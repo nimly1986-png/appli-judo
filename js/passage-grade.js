@@ -48,28 +48,16 @@ const GRADES = [
 // Exemple : { grade: "1er dan et +", date: "2026-12-06", lieu: "Lyon", inscription: "2026-11-06" }
 const CALENDRIER_GRADES = [];
 
-function normaliser(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, "-"); }
-function chercher(nom) {
-  const n = normaliser(nom);
-  return TECHNIQUES.find(function (t) { return normaliser(t.nom) === n && t.prise; }) ||
-         TECHNIQUES.find(function (t) { return normaliser(t.nom) === n; });
-}
 function el(tag, classe, texte) { const e = document.createElement(tag); if (classe) { e.className = classe; } if (texte) { e.textContent = texte; } return e; }
 
-// Tableau : une ligne par famille, chaque technique est colorée selon la ceinture où on la découvre.
-function couleurNiveau(t) {
-  if (!t) { return null; }
-  if (t.niveau.indexOf("dan") === 0) { return "#6b7490"; }
-  return NIVEAUX.find(function (n) { return n.cle === t.niveau; }).couleur;
-}
+// Tableau : une ligne par famille de techniques (classification du Kodokan, donnees/familles-techniques.js).
 function tableauTechniques(titre, noms) {
   const bloc = el("div", "liste-tech");
   bloc.appendChild(el("h3", "", titre));
   const lignes = {};
   noms.forEach(function (nom) {
-    const t = chercher(nom);
-    const fam = t ? t.famille : "Famille à confirmer";
-    (lignes[fam] = lignes[fam] || []).push({ nom: nom, t: t });
+    const fam = FAMILLE_DE[nom] || "Autres techniques";
+    (lignes[fam] = lignes[fam] || []).push(nom);
   });
   const table = el("table", "tableau-tech");
   Object.keys(lignes).forEach(function (fam) {
@@ -78,27 +66,12 @@ function tableauTechniques(titre, noms) {
     if (FAMILLES[fam]) { th.appendChild(el("small", "", FAMILLES[fam].sens)); }
     tr.appendChild(th);
     const td = el("td");
-    lignes[fam].forEach(function (x) {
-      const c = couleurNiveau(x.t);
-      const puce = el(x.t && x.t.prise ? "a" : "span", "tech-puce" + (c ? "" : " inconnue"), x.nom);
-      if (c) { puce.style.setProperty("--c", c); }
-      if (x.t && x.t.prise) { puce.href = "technique.html?id=" + encodeURIComponent(x.t.id); }
-      td.appendChild(puce);
-    });
+    lignes[fam].forEach(function (nom) { td.appendChild(el("span", "tech-puce", nom)); });
     tr.appendChild(td);
     table.appendChild(tr);
   });
   bloc.appendChild(table);
   return bloc;
-}
-function legendeCeintures() {
-  const l = el("div", "legende-ceintures");
-  l.appendChild(el("span", "", "Couleur = ceinture où la technique est travaillée :"));
-  NIVEAUX.filter(function (n) { return n.cle.indexOf("dan") !== 0; }).concat([{ nom: "1er dan et +", couleur: "#6b7490" }]).forEach(function (n) {
-    const p = el("span", "tech-puce", n.nom); p.style.setProperty("--c", n.couleur); l.appendChild(p);
-  });
-  const p = el("span", "tech-puce inconnue", "Pas encore classée"); l.appendChild(p);
-  return l;
 }
 
 let courant = "1";
@@ -133,10 +106,8 @@ function afficher() {
     const d = el("details", "accordeon"); d.open = true;
     d.appendChild(el("summary", "", "Techniques du programme"));
     const corps = el("div");
-    if (g.nage.length) { corps.appendChild(legendeCeintures());
-    corps.appendChild(tableauTechniques("Nage-waza (projections)", g.nage)); }
+    if (g.nage.length) { corps.appendChild(tableauTechniques("Nage-waza (projections)", g.nage)); }
     if (g.ne.length) { corps.appendChild(tableauTechniques("Ne-waza (travail au sol)", g.ne)); }
-    corps.appendChild(el("p", "note-source", "Les techniques soulignées ont une fiche détaillée. Les niveaux de couleur viennent d'un livret de club (non officiel) : voir la page Techniques."));
     d.appendChild(corps); c.appendChild(d);
   }
   if (g.remarque) { c.appendChild(el("p", "avertissement", "À noter : " + g.remarque)); }

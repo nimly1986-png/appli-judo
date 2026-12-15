@@ -13,6 +13,7 @@
   <title>JCO Chandieu</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
+  <script src="js/verrou.js"></script>
   <script>
     // Actualiser l'accueil (F5, tirer pour rafraîchir) rejoue l'animation d'ouverture.
     try {
@@ -30,12 +31,16 @@
     </div>
   </header>
 
+  <!-- Fiche récapitulative du judoka : la première chose qu'on voit (js/accueil-recap.js) -->
+  <section id="recap" class="recap" aria-label="Résumé de la fiche du judoka"></section>
+
   <!-- Fil d'info : défile en boucle ; un toucher ouvre la liste complète. -->
   <a id="fil" class="fil" href="infos.html" aria-label="Infos du club : voir toutes les infos">
     <span class="fil-titre"><i></i>Infos</span>
     <span class="fil-piste"></span>
   </a>
 
+  <h2 class="titre-groupe">Menu</h2>
   <!-- Quatre grandes catégories. --c = couleur du médaillon, --i = ordre d'apparition -->
   <nav class="tuiles">
     <a class="tuile" style="--c: var(--jaune); --i: 0" href="infos-pratiques.html" data-kanji="暦">
@@ -48,7 +53,7 @@
     </a>
     <a class="tuile tuile-grade" style="--c: #2a2a33; --i: 2" href="grades.html" data-kanji="段">
       <span class="icone"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20h36M10 20v6M38 20v6M24 6l-16 8h32z"/><path d="M12 42V28M36 42V28M24 42V28"/></svg></span>
-      <span class="libelle">Passage de grade<span class="detail">Fiches techniques par ceinture</span></span>
+      <span class="libelle">Passage de grade<span class="detail">Ceinture noire, dans et lexique</span></span>
     </a>
     <a class="tuile" style="--c: var(--vert); --i: 3" href="equipement.html" data-kanji="店">
       <span class="icone"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6l7 6 7-6 11 9-5 7-5-3v24H16V19l-5 3-5-7z"/><path d="M18 30h12"/></svg></span>
@@ -59,8 +64,12 @@
 
   <div id="reseaux" class="reseaux" aria-label="Suivre le club"></div>
 
-  <p class="pied"><a href="admin.html">Espace administrateur</a> · <a href="admin-infos.html">Gérer les infos</a></p>
+  <p class="pied"><a href="admin.html">Espace administrateur</a> · <a href="admin-infos.html">Gérer les infos</a> · <a href="confidentialite.html">Confidentialité</a><br><button type="button" class="lien-deconnexion" onclick="seDeconnecter()">🔒 Se déconnecter</button></p>
 
+  <script src="js/judo-commun.js"></script>
+  <script src="donnees/competitions-data.js"></script>
+  <script src="js/competitions-commun.js"></script>
+  <script src="js/accueil-recap.js"></script>
   <script src="donnees/reseaux-data.js"></script>
   <script src="js/reseaux.js"></script>
   <script src="donnees/infos-data.js"></script>
