@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icones/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icones/icone-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="JCO Chandieu">
+  <title>Sauvegarde</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+  <script src="js/admin-garde.js"></script>
+  <script src="js/categorie.js"></script>
+</head>
+<body style="--accent: var(--vert)">
+  <nav class="barre"><div class="barre-contenu"><a class="barre-accueil" href="admin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Espace admin</a></div></nav>
+  <h1>Sauvegarde</h1>
+
+  <div class="encart">
+    <p>Les fiches, les dossiers d'inscription et les autres données du bureau sont enregistrés <strong>uniquement dans ce navigateur</strong>. Si l'historique est effacé ou si l'appareil change, ils sont perdus.</p>
+    <p>Faites une sauvegarde après chaque séance de saisie et gardez le fichier sur le PC du club ou sur une clé USB.</p>
+    <p id="derniere" class="petit"></p>
+  </div>
+
+  <h2 class="titre-groupe">Sauvegarder</h2>
+  <div class="encart">
+    <p id="contenu" class="petit"></p>
+    <button id="sauver" class="bouton" type="button">💾 Créer le fichier de sauvegarde</button>
+    <p class="petit">⚠️ Ce fichier contient des données personnelles d'adhérents, dont des enfants. Ne l'envoyez pas par e-mail, ne le mettez ni sur GitHub ni sur un espace partagé.</p>
+  </div>
+
+  <h2 class="titre-groupe">Restaurer</h2>
+  <div class="encart">
+    <p>Recharger une sauvegarde remplace les données actuelles de cet appareil par celles du fichier.</p>
+    <label class="bouton secondaire" for="fichier">📂 Choisir un fichier de sauvegarde</label>
+    <input id="fichier" type="file" accept=".json,application/json" hidden>
+    <div id="apercu" hidden>
+      <p id="apercu-texte"></p>
+      <button id="restaurer" class="bouton" type="button">Remplacer les données de cet appareil</button>
+    </div>
+    <p id="resultat" class="petit" role="status"></p>
+  </div>
+
+  <a class="bouton secondaire" href="admin.html">⬅ Espace administrateur</a>
+  <script src="js/admin-sauvegarde.js"></script>
+</body>
+</html>

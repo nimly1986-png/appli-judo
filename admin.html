@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icones/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icones/icone-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="JCO Chandieu">
   <title>Espace administrateur</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/theme.js"></script>
@@ -39,7 +45,20 @@
       <span class="libelle">Interclubs<span class="detail">Présents et absents</span></span>
     </a>
   </nav>
-  <p class="pied"><a href="admin-fiches.html">Fiches en détail</a> · <a href="admin-resultats.html">Saisir les résultats</a> · <a href="admin-infos.html">Gérer les infos</a></p>
+  <p id="rappel-sauvegarde" class="avertissement" hidden></p>
+  <p class="pied"><a href="admin-sauvegarde.html">💾 Sauvegarde</a> · <a href="admin-fiches.html">Fiches en détail</a> · <a href="admin-resultats.html">Saisir les résultats</a> · <a href="admin-infos.html">Gérer les infos</a></p>
   <a class="bouton secondaire" href="accueil.html">⬅ Retour à l'accueil</a>
+  <script>
+    // Rappel si la dernière sauvegarde a plus de 7 jours (et qu'il y a des données à protéger)
+    (function () {
+      var d = localStorage.getItem("derniereSauvegarde"), r = document.getElementById("rappel-sauvegarde");
+      if (!localStorage.getItem("fiches") && !localStorage.getItem("dossiersInscription")) { return; }
+      var jours = d ? Math.floor((Date.now() - new Date(d).getTime()) / 86400000) : null;
+      if (jours === null || jours > 7) {
+        r.innerHTML = "💾 " + (jours === null ? "Aucune sauvegarde des données du bureau." : "Dernière sauvegarde il y a " + jours + " jours.") + ' <a href="admin-sauvegarde.html">Sauvegarder maintenant</a>';
+        r.hidden = false;
+      }
+    })();
+  </script>
 </body>
 </html>

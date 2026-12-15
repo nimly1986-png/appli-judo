@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icones/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icones/icone-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="JCO Chandieu">
 <meta name="theme-color" content="#0b1030">
 <title>JCO Chandieu</title>
 <style>
@@ -32,6 +38,7 @@
   html.zen .invite { font: 600 15px "Inter", system-ui, sans-serif; color: #1c1c1c; text-shadow: none; letter-spacing: 0.02em; }
   html.zen .invite::before, html.zen .invite::after { content: ""; display: inline-block; vertical-align: middle; width: 28px; height: 1px; margin: 0 10px; background: #c8102e; }
 </style>
+<script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1" || location.hostname === "localhost")) { navigator.serviceWorker.register("sw.js").catch(function () {}); }</script>
 </head>
 <body>
 <canvas id="c"></canvas>

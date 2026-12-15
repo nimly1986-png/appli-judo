@@ -1541,12 +1541,12 @@ body.page-infos h1 { justify-content: center; }
 :root[data-theme="zen"] body.accueil .pied a { color: var(--encre-2); }
 
 /* ---------- ruban de ceinture du judoka (fil rouge, toutes les pages) ---------- */
-.ruban-ceinture { position: fixed; top: calc(26px + env(safe-area-inset-top)); right: -66px; width: 240px; height: 28px; transform: rotate(38deg); z-index: 60; pointer-events: none;
+.ruban-ceinture { position: fixed; top: calc(18px + env(safe-area-inset-top)); right: -62px; width: 190px; height: 22px; transform: rotate(38deg); z-index: 60; pointer-events: none;
   background: var(--ruban); box-shadow: 0 2px 4px rgba(0,0,0,.2), inset 0 0 0 1px rgba(0,0,0,.14); display: flex; align-items: center; justify-content: center; }
 .ruban-ceinture::before, .ruban-ceinture::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: rgba(0,0,0,.16); }
-.ruban-ceinture::before { top: 7px; } .ruban-ceinture::after { bottom: 7px; }
-.ruban-ceinture span { font: 700 10px var(--police, sans-serif); letter-spacing: .05em; text-transform: uppercase; color: #2b2208; background: rgba(255,255,255,.72); padding: 1px 8px; border-radius: 8px; }
-@media (min-width: 700px) { .ruban-ceinture { right: calc((100vw - 640px) / 2 - 66px); } }
+.ruban-ceinture::before { top: 5px; } .ruban-ceinture::after { bottom: 5px; }
+.ruban-ceinture span { font: 700 8.5px var(--police, sans-serif); letter-spacing: .05em; text-transform: uppercase; color: #2b2208; background: rgba(255,255,255,.72); padding: 1px 8px; border-radius: 8px; }
+@media (min-width: 700px) { .ruban-ceinture { right: calc((100vw - 640px) / 2 - 62px); } }
 @media print { .ruban-ceinture { display: none; } }
 
 /* ---------- progression des ceintures (fiche du judoka) ---------- */
@@ -1557,7 +1557,8 @@ body.page-infos h1 { justify-content: center; }
 .progression-legende { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muet); margin-bottom: 8px; }
 
 /* ----- zen : bouton lune décalé pour laisser la place au ruban de ceinture ----- */
-html.avec-ruban .bouton-theme { right: max(118px, calc((100vw - 640px) / 2 + 118px)); }
+html.avec-ruban .bouton-theme { right: max(68px, calc((100vw - 640px) / 2 + 68px)); }
+html.avec-ruban .barre-contenu { padding-right: 112px; }
 /* ----- zen : fiche du judoka, bandeau d'en-tête en papier (le ruban porte la couleur) ----- */
 :root[data-theme="zen"] .carte-judoka { text-align: center; }
 :root[data-theme="zen"] .carte-judoka::before { background: var(--fond-2); opacity: 1; border-radius: 18px 18px 0 0; }
@@ -1575,3 +1576,10 @@ html.avec-ruban .bouton-theme { right: max(118px, calc((100vw - 640px) / 2 + 118
 :root[data-theme="zen"] body:not(.accueil) .tuile .icone svg { width: 26px; height: 26px; stroke: #fff !important; stroke-width: 2.4; filter: none !important; }
 :root[data-theme="zen"] body:not(.accueil) .tuile .libelle { display: flex; flex-direction: column; margin-top: 54px; font: 600 16px/1.2 var(--police-titre); color: var(--encre) !important; text-shadow: none !important; }
 :root[data-theme="zen"] body:not(.accueil) .tuile .detail { font: 12px var(--police); color: var(--encre-2) !important; margin-top: 3px; opacity: 1; }
+
+/* ----- zen : choix du diplôme (page Devenir professeur) ----- */
+:root[data-theme="zen"] .choix-diplome button { background: var(--papier) !important; border: 1.5px solid var(--trait) !important; border-radius: 18px !important; color: var(--encre) !important; box-shadow: none !important; }
+:root[data-theme="zen"] .choix-diplome button strong { font-family: var(--police-titre); font-weight: 600; color: var(--encre) !important; }
+:root[data-theme="zen"] .choix-diplome button small { color: var(--encre-2) !important; }
+:root[data-theme="zen"] .choix-diplome button[aria-pressed="true"] { background: var(--encre) !important; border-color: var(--encre) !important; }
+:root[data-theme="zen"] .choix-diplome button[aria-pressed="true"] strong, :root[data-theme="zen"] .choix-diplome button[aria-pressed="true"] small { color: #fff !important; }

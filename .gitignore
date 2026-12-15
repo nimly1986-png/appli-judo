@@ -4,3 +4,5 @@ fiches-adherents*.json
 contacts-google/
 local/
 *.xlsx
+sauvegarde-jco*.json
+*.csv

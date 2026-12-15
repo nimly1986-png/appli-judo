@@ -73,3 +73,9 @@
     racine.classList.add("avec-ruban");   // le bouton lune se décale pour laisser la place au ruban
   }
 })();
+
+// Appli installable et utilisable hors ligne : enregistrement du service worker (sw.js, à la racine).
+// Ne fonctionne qu'en https (GitHub Pages) ou sur le PC (Live Server, 127.0.0.1).
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}

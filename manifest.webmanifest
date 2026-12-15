@@ -1,0 +1,17 @@
+{
+  "name": "JCO Chandieu – Judo Club",
+  "short_name": "JCO Chandieu",
+  "description": "L'application du judo club JCO Chandieu : cours, compétitions, passages de grade.",
+  "lang": "fr",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4efe6",
+  "theme_color": "#f4efe6",
+  "icons": [
+    { "src": "img/icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
