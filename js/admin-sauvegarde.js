@@ -9,7 +9,7 @@
     fiches: "Fiches judokas", dossiersInscription: "Dossiers d'inscription", synthese: "Synthèse",
     resultats: "Résultats", inscriptions: "Interclubs", judokas: "Judokas (interclubs)", infos: "Infos du club",
     equipement: "Équipement", competitionsAjoutees: "Compétitions ajoutées", bonspoints: "Bons points",
-    favoris: "Favoris", judokaChoisi: "Judoka choisi", session: "Session"
+    echeancier: "Échéancier du bureau", favoris: "Favoris", judokaChoisi: "Judoka choisi", session: "Session"
   };
   const $ = function (id) { return document.getElementById(id); };
   function taille(v) { try { const x = JSON.parse(v); return Array.isArray(x) ? x.length : (x && typeof x === "object" ? Object.keys(x).length : 1); } catch (e) { return 1; } }
